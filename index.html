@@ -14,31 +14,36 @@
 
     <style>
         :root {
-            --bg-canvas: #06070b;
-            --bg-elevated: #0c0e15;
-            --bg-panel: rgba(15, 17, 26, 0.82);
-            --bg-panel-hover: rgba(22, 25, 38, 0.92);
-            --bg-input: rgba(8, 10, 16, 0.92);
+            --bg-canvas: #050814;
+            --bg-elevated: #0a1022;
+            --bg-panel: rgba(12, 18, 36, 0.84);
+            --bg-panel-hover: rgba(18, 27, 52, 0.94);
+            --bg-input: rgba(7, 11, 23, 0.94);
 
-            --crimson: #f43f5e;
-            --crimson-deep: #e11d48;
-            --rose: #fb7185;
-            --gold: #f59e0b;
+            --crimson: #38bdf8;
+            --crimson-deep: #6366f1;
+            --rose: #7dd3fc;
+            --gold: #fbbf24;
             --emerald: #10b981;
-            --sky: #38bdf8;
+            --sky: #22d3ee;
 
             --text-primary: #f8fafc;
             --text-secondary: #cbd5e1;
-            --text-muted: #64748b;
+            --text-muted: #94a3b8;
 
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-accent: rgba(244, 63, 94, 0.35);
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --border-accent: rgba(56, 189, 248, 0.4);
 
             --radius-sm: 10px;
             --radius-md: 14px;
             --radius-lg: 20px;
             --radius-full: 9999px;
             --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
         }
 
         * {
@@ -81,9 +86,9 @@
             position: absolute;
             inset: 0;
             background-image:
-                radial-gradient(circle at 14% 12%, rgba(244, 63, 94, 0.14) 0%, transparent 42%),
-                radial-gradient(circle at 86% 18%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 50% 88%, rgba(225, 29, 72, 0.1) 0%, transparent 48%);
+                radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.16) 0%, transparent 44%),
+                radial-gradient(circle at 86% 18%, rgba(99, 102, 241, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.1) 0%, transparent 48%);
         }
 
         .cyber-grid {
@@ -106,7 +111,7 @@
         }
 
         .gradient-vip {
-            background: linear-gradient(135deg, #ffffff 0%, #fda4af 45%, #f43f5e 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #7dd3fc 45%, #818cf8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -122,7 +127,7 @@
             padding: 14px 0;
             position: sticky;
             top: 0;
-            background: rgba(6, 7, 11, 0.82);
+            background: rgba(5, 8, 20, 0.86);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-subtle);
@@ -151,14 +156,15 @@
             width: 40px;
             height: 40px;
             border-radius: 12px;
-            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+            background: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-size: 17px;
-            box-shadow: 0 6px 20px rgba(244, 63, 94, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            flex-shrink: 0;
         }
 
         .brand-sub {
@@ -215,14 +221,14 @@
         }
 
         .btn-crimson {
-            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
             color: white;
-            box-shadow: 0 8px 24px rgba(244, 63, 94, 0.32);
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.32);
         }
 
         .btn-crimson:hover {
             transform: translateY(-1px);
-            box-shadow: 0 12px 30px rgba(244, 63, 94, 0.48);
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.48);
         }
 
         .btn-crimson:disabled {
@@ -352,7 +358,7 @@
 
         .pairing-card {
             padding: 28px;
-            border-color: rgba(244, 63, 94, 0.22);
+            border-color: rgba(56, 189, 248, 0.24);
         }
 
         .pairing-card::before {
@@ -362,7 +368,7 @@
             left: 0;
             right: 0;
             height: 2px;
-            background: linear-gradient(90deg, transparent, var(--crimson), var(--gold), var(--crimson), transparent);
+            background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, #10b981, transparent);
         }
 
         .panel-head {
@@ -411,9 +417,9 @@
             font-weight: 700;
             padding: 4px 10px;
             border-radius: var(--radius-full);
-            background: rgba(244, 63, 94, 0.14);
+            background: rgba(56, 189, 248, 0.14);
             color: var(--rose);
-            border: 1px solid rgba(244, 63, 94, 0.3);
+            border: 1px solid rgba(56, 189, 248, 0.32);
             text-transform: uppercase;
             letter-spacing: 0.5px;
             flex-shrink: 0;
@@ -481,9 +487,9 @@
         }
 
         .pair-tab-btn.active {
-            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
             color: white;
-            box-shadow: 0 4px 16px rgba(244, 63, 94, 0.35);
+            box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
         }
 
         .pair-panel {
@@ -549,14 +555,14 @@
 
         .custom-input:focus {
             border-color: var(--crimson);
-            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
         }
 
         /* Code Reveal Box */
         .code-reveal-box {
             display: none;
-            background: rgba(244, 63, 94, 0.07);
-            border: 1px dashed rgba(244, 63, 94, 0.55);
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px dashed rgba(56, 189, 248, 0.55);
             border-radius: var(--radius-md);
             padding: 22px;
             text-align: center;
@@ -584,14 +590,14 @@
             letter-spacing: 6px;
             color: #ffffff;
             margin: 10px 0 16px;
-            text-shadow: 0 0 24px rgba(244, 63, 94, 0.45);
+            text-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
         }
 
         .btn-copy {
             padding: 10px 20px;
             border-radius: var(--radius-sm);
-            border: 1px solid rgba(244, 63, 94, 0.4);
-            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
             color: white;
             font-weight: 700;
             font-size: 13px;
@@ -604,7 +610,7 @@
 
         .btn-copy:hover {
             transform: translateY(-1px);
-            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.35);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
         }
 
         .steps-card {
@@ -641,8 +647,8 @@
             width: 230px;
             height: 230px;
             border-radius: 18px;
-            background: rgba(8, 10, 16, 0.8);
-            border: 1px dashed rgba(244, 63, 94, 0.55);
+            background: rgba(8, 12, 26, 0.85);
+            border: 1px dashed rgba(56, 189, 248, 0.55);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -658,8 +664,8 @@
             left: 0;
             width: 100%;
             height: 3px;
-            background: linear-gradient(90deg, transparent, var(--crimson), var(--gold), transparent);
-            box-shadow: 0 0 14px var(--crimson);
+            background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, transparent);
+            box-shadow: 0 0 14px #38bdf8;
             animation: laserScan 2.2s infinite ease-in-out;
         }
 
@@ -761,8 +767,8 @@
         }
 
         .node-row:hover {
-            border-color: rgba(244, 63, 94, 0.4);
-            background: rgba(244, 63, 94, 0.06);
+            border-color: rgba(56, 189, 248, 0.45);
+            background: rgba(56, 189, 248, 0.07);
         }
 
         .node-row.active-node {
@@ -1002,7 +1008,7 @@
         }
 
         .filter-chip.active, .filter-chip:hover {
-            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
             color: white;
             border-color: transparent;
         }
@@ -1121,18 +1127,124 @@
         }
 
         @media (max-width: 768px) {
+            .container {
+                padding: 0 14px;
+            }
             .nav-links {
                 display: none;
             }
+            .brand-sub {
+                display: none;
+            }
+            .brand-logo {
+                font-size: 16px;
+                gap: 9px;
+            }
+            .brand-icon-box {
+                width: 34px;
+                height: 34px;
+                font-size: 14px;
+            }
+            .nav-actions {
+                gap: 6px;
+            }
+            .nav-actions .btn {
+                padding: 8px 11px;
+                font-size: 12px;
+                gap: 5px;
+            }
+            .hero-section {
+                padding: 18px 0 32px;
+            }
+            .dashboard-grid {
+                gap: 16px;
+            }
             .pairing-card, .telemetry-panel {
-                padding: 20px 16px;
+                padding: 18px 14px;
+                border-radius: 16px;
+            }
+            .panel-head {
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-bottom: 14px;
+            }
+            .cluster-node-bar {
+                padding: 10px 12px;
+            }
+            .cluster-node-info {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .vip-select-node {
+                min-width: 150px;
+                font-size: 13px;
+            }
+            .pair-tab-btn {
+                padding: 10px 8px;
+                font-size: 12.5px;
+                gap: 6px;
+            }
+            .custom-input {
+                font-size: 14px;
+                padding: 12px 12px 12px 40px;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .stat-card {
+                padding: 16px 12px;
+            }
+            .stat-number {
+                font-size: 22px;
+            }
+            .code-string {
+                font-size: 22px;
+                letter-spacing: 3px;
+                word-break: break-all;
+            }
+            .qr-frame {
+                width: 200px;
+                height: 200px;
+            }
+            .terminal-body {
+                padding: 14px;
+                font-size: 12px;
+                min-height: 170px;
+            }
+            .term-chips {
+                padding: 12px;
+            }
+            .section-title {
+                font-size: 22px;
+            }
+            .commands-grid {
+                grid-template-columns: 1fr;
+            }
+            .toast {
+                left: 14px;
+                right: 14px;
+                bottom: 14px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .nav-actions .btn-ghost span {
+                display: none;
             }
             .stats-grid {
                 grid-template-columns: 1fr;
             }
-            .code-string {
-                font-size: 26px;
-                letter-spacing: 4px;
+            .kpi-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .node-row {
+                padding: 9px 10px;
+            }
+            .node-name {
+                font-size: 12px;
             }
         }
     </style>
@@ -1173,7 +1285,7 @@
 
             <div class="nav-actions">
                 <a href="https://whatsapp.com/channel/0029VbDMt1C3rZZaigDWAj1X" target="_blank" rel="noopener" class="btn btn-ghost">
-                    <i class="fa-brands fa-whatsapp"></i> Channel
+                    <i class="fa-brands fa-whatsapp"></i> <span>Channel</span>
                 </a>
                 <a href="/admin.html" class="btn btn-crimson" title="Admin Cluster Dashboard">
                     <i class="fa-solid fa-shield-halved"></i> Admin Console
@@ -1185,26 +1297,6 @@
     <!-- Main Dashboard Hero -->
     <section class="hero-section" id="hero">
         <div class="container">
-            <div class="hero-header">
-                <div>
-                    <div class="vip-badge">
-                        <div class="pulse-live"></div>
-                        <span id="heroCapacity">CLUSTER ONLINE • AUTO LOAD-BALANCED</span>
-                    </div>
-                    <h1 class="hero-title">
-                        Link Your Bot in <span class="gradient-vip">Seconds</span>
-                    </h1>
-                    <p class="hero-subtitle">
-                        Enterprise 10-node Heroku cluster with automatic failover, instant 8-digit pairing codes, live laser QR linking, and 190+ automated WhatsApp plugins.
-                    </p>
-                </div>
-
-                <div class="hero-meta-pills">
-                    <div class="meta-chip"><i class="fa-solid fa-bolt"></i> Auto-Failover Routing</div>
-                    <div class="meta-chip"><i class="fa-solid fa-database"></i> MongoDB Session Sync</div>
-                </div>
-            </div>
-
             <div class="dashboard-grid">
                 <!-- Left: Pairing Console -->
                 <div class="glass-panel pairing-card">
@@ -1212,7 +1304,9 @@
                         <div class="panel-title">
                             <i class="fa-solid fa-link"></i> WhatsApp Device Pairing
                         </div>
-                        <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Zero-Config Cloud Link</span>
+                        <span style="font-size: 11.5px; color: var(--emerald); font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
+                            <span class="pulse-live"></span> <span id="heroCapacity">Cluster Ready</span>
+                        </span>
                     </div>
 
                     <!-- Server Selector -->
@@ -1477,7 +1571,7 @@
                 this.size = Math.random() * 1.8 + 0.5;
                 this.speedX = (Math.random() - 0.5) * 0.35;
                 this.speedY = (Math.random() - 0.5) * 0.35;
-                this.color = ['rgba(244, 63, 94, 0.55)', 'rgba(245, 158, 11, 0.4)', 'rgba(251, 113, 133, 0.45)'][Math.floor(Math.random() * 3)];
+                this.color = ['rgba(56, 189, 248, 0.55)', 'rgba(99, 102, 241, 0.45)', 'rgba(16, 185, 129, 0.4)'][Math.floor(Math.random() * 3)];
             }
             update() {
                 this.x += this.speedX;
@@ -1748,7 +1842,7 @@
             const toastMsg = document.getElementById('toastMsg');
             if (!toast || !toastMsg) return;
             toastMsg.innerText = msg;
-            toast.style.borderColor = isSuccess ? '#f43f5e' : '#ef4444';
+            toast.style.borderColor = isSuccess ? '#38bdf8' : '#ef4444';
             toast.style.display = 'flex';
             setTimeout(() => { toast.style.display = 'none'; }, 4000);
         }
