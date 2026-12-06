@@ -1,5 +1,5 @@
 /**
- * KAIF-MD MULTI-BACKEND SERVER CONFIGURATION & AUTO LOAD-BALANCER
+ * KAIF-MINI-BOT MULTI-BACKEND SERVER CONFIGURATION & AUTO LOAD-BALANCER
  * 
  * Automatically loads URLs from config.js or config.json on every Vercel redeploy!
  */
@@ -8,43 +8,43 @@ const DEFAULT_SERVERS = [
     {
         id: 1,
         name: "Backend Server 01 (Primary)",
-        url: "https://backend-01-24b5dad12790.herokuapp.com",
+        url: "https://backend-1-ccb5dd48ab73.herokuapp.com",
         enabled: true
     },
     {
         id: 2,
         name: "Backend Server 02",
-        url: "https://backend-02-24b5dad12790.herokuapp.com",
+        url: "https://backend-2-dc6996310e09.herokuapp.com",
         enabled: true
     },
     {
         id: 3,
         name: "Backend Server 03",
-        url: "",
+        url: "https://backend-3-f68113bd5b94.herokuapp.com",
         enabled: true
     },
     {
         id: 4,
         name: "Backend Server 04",
-        url: "",
+        url: "https://backend-04-346e60235d0b.herokuapp.com",
         enabled: true
     },
     {
         id: 5,
         name: "Backend Server 05",
-        url: "",
+        url: "https://backend-5-e9b7191cac10.herokuapp.com",
         enabled: true
     },
     {
         id: 6,
         name: "Backend Server 06",
-        url: "",
+        url: "https://backend-6-b29879b29082.herokuapp.com",
         enabled: true
     },
     {
         id: 7,
         name: "Backend Server 07",
-        url: "",
+        url: "https://backend-7-948d93d76b4b.herokuapp.com",
         enabled: true
     },
     {
@@ -69,35 +69,54 @@ const DEFAULT_SERVERS = [
 
 let runtimeServersCache = null;
 
+function mergeClusterServers(baseList, overrideList) {
+    const base = Array.isArray(baseList) ? baseList.map(s => ({ ...s })) : [];
+    if (!Array.isArray(overrideList) || overrideList.length === 0) return base;
+
+    return base.map(slot => {
+        const saved = overrideList.find(o => o && o.id === slot.id);
+        if (!saved) return slot;
+        const savedUrl = (saved.url || '').trim();
+        const baseUrl = (slot.url || '').trim();
+        // Keep base config.js URL if deployed, or use saved localStorage URL for empty/customized slots
+        return {
+            ...slot,
+            name: saved.name || slot.name,
+            url: savedUrl || baseUrl,
+            enabled: typeof saved.enabled === 'boolean' ? saved.enabled : slot.enabled
+        };
+    });
+}
+
 /**
- * Get active list of backend servers (prioritizes config.js/config.json over stale localStorage)
+ * Get active list of backend servers (merges config.js/config.json with admin overrides in localStorage)
  */
 function getBackendServers() {
     if (runtimeServersCache && Array.isArray(runtimeServersCache) && runtimeServersCache.length > 0) {
         return runtimeServersCache;
     }
 
-    // 1. Check window.CLUSTER_CONFIG from config.js
+    let baseServers = DEFAULT_SERVERS;
     if (typeof window !== 'undefined' && window.CLUSTER_CONFIG && Array.isArray(window.CLUSTER_CONFIG.servers) && window.CLUSTER_CONFIG.servers.length > 0) {
-        runtimeServersCache = window.CLUSTER_CONFIG.servers;
-        return runtimeServersCache;
+        baseServers = window.CLUSTER_CONFIG.servers;
     }
 
-    // 2. Check localStorage
+    // Merge localStorage admin edits (e.g. slots 8-10 added in /admin)
     try {
         if (typeof localStorage !== 'undefined') {
             const saved = localStorage.getItem('kaif_backend_servers_v2') || localStorage.getItem('kaif_saved_servers');
             if (saved) {
                 const parsed = JSON.parse(saved);
                 if (Array.isArray(parsed) && parsed.length > 0) {
-                    runtimeServersCache = parsed;
+                    runtimeServersCache = mergeClusterServers(baseServers, parsed);
                     return runtimeServersCache;
                 }
             }
         }
     } catch (e) {}
 
-    return DEFAULT_SERVERS;
+    runtimeServersCache = baseServers;
+    return runtimeServersCache;
 }
 
 /**

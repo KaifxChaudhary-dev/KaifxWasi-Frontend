@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KaifxWasi-Mini — Crimson VIP WhatsApp Bot Platform</title>
-    <meta name="description" content="KaifxWasi-Mini (WASI-MD-V7) is a luxury high-speed WhatsApp cloud bot automation platform featuring instant pairing, AI intelligence, and multi-node clusters.">
+    <title>Kaif-Mini-Bot — Crimson VIP WhatsApp Bot Platform</title>
+    <meta name="description" content="Kaif-Mini-Bot is a luxury high-speed WhatsApp cloud bot automation platform featuring instant pairing, AI intelligence, and multi-node clusters. Powered By Kaif x Chaudhary.">
     
     <!-- Google Fonts & Font Awesome 6 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1020,7 +1020,7 @@
                 <div class="brand-icon-box">
                     <i class="fa-solid fa-crown"></i>
                 </div>
-                <span>KaifxWasi<span class="gradient-crimson">-Mini VIP</span></span>
+                <span>Kaif-Mini<span class="gradient-crimson">-Bot</span></span>
             </a>
 
             <ul class="nav-links">
@@ -1054,7 +1054,7 @@
                     </span>
                 </div>
                 <h1 style="font-size: clamp(32px, 5vw, 46px); font-weight: 900; letter-spacing: -1.5px; margin-bottom: 8px;">
-                    KaifxWasi<span class="gradient-crimson">-Mini VIP Portal</span>
+                    Kaif-Mini<span class="gradient-crimson">-Bot Portal</span>
                 </h1>
                 <p style="color: var(--text-soft); font-size: 15.5px;">
                     High-Speed Cloud WhatsApp Bot Pairing & Automation Infrastructure
@@ -1193,11 +1193,11 @@
                         <div class="dot dot-pink"></div>
                         <div class="dot dot-purple"></div>
                     </div>
-                    <div class="terminal-title">kaifxwasi-crimson-simulator ~ /bin/bash</div>
+                    <div class="terminal-title">kaif-mini-bot-simulator ~ /bin/bash</div>
                     <i class="fa-solid fa-terminal" style="color: #ff2d75;"></i>
                 </div>
                 <div class="terminal-body" id="termOutput">
-                    <div class="term-res">🌹 KaifxWasi-Mini Crimson VIP Engine v7.0.0 [Ready]</div>
+                    <div class="term-res">🌹 Kaif-Mini-Bot Crimson VIP Engine v7.0.0 [Ready]</div>
                     <div class="term-res">Type or click command buttons below to simulate live WhatsApp responses.</div>
                 </div>
                 <div class="term-chips">
@@ -1265,10 +1265,10 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-logo">
-                KaifxWasi<span class="gradient-crimson">-Mini VIP</span>
+                Kaif-Mini<span class="gradient-crimson">-Bot</span>
             </div>
             <p style="color: var(--text-soft); font-size: 14px;">Next-Generation Multi-Tenant WhatsApp Automation Infrastructure</p>
-            <p class="footer-copy">© 2026 KaifxWasi-Mini. Powered by Baileys & Node.js Engine.</p>
+            <p class="footer-copy">© 2026 Kaif-Mini-Bot. Powered By Kaif x Chaudhary.</p>
         </div>
     </footer>
 
@@ -1334,7 +1334,7 @@
             
             let reply = '';
             if (cmd === '.ping') reply = '🏓 Pong! ⚡ Latency: 16ms | Speed: Ultra-Fast';
-            else if (cmd === '.menu') reply = '📋 [KaifxWasi VIP Menu]\n✨ AI, Media, Group, Audio, Admin Tools (100+ Commands Active)';
+            else if (cmd === '.menu') reply = '📋 [Kaif-Mini-Bot VIP Menu]\n✨ AI, Media, Group, Audio, Admin Tools (100+ Commands Active)';
             else if (cmd === '.tagall') reply = '📢 [GROUP ANNOUNCEMENT] Tagging all 45 members with audio trigger!';
             else if (cmd.startsWith('.ai')) reply = '🤖 [Gemini AI Response]: Why do programmers prefer dark mode? Because light attracts bugs!';
             else if (cmd.startsWith('.video')) reply = '🎬 Searching YouTube... Found [Alan Walker - Faded] ➔ Streaming 1080p MP4!';
@@ -1353,7 +1353,7 @@
 
     <!-- JavaScript Application Core -->
     <script>
-        let PRIMARY_DEFAULT_BACKEND = 'https://backend-01-24b5dad12790.herokuapp.com';
+        let PRIMARY_DEFAULT_BACKEND = 'https://backend-1-ccb5dd48ab73.herokuapp.com';
         let DEFAULT_CLUSTER_SERVERS = (typeof DEFAULT_SERVERS !== 'undefined' && Array.isArray(DEFAULT_SERVERS)) ? DEFAULT_SERVERS : [
             { name: 'Server 1 (Primary Node)', url: PRIMARY_DEFAULT_BACKEND }
         ];
@@ -1398,7 +1398,7 @@
                 return getBackendServers();
             }
             return window.DEFAULT_SERVERS || [
-                { name: 'Server 1 (Primary Node)', url: 'https://backend-01-24b5dad12790.herokuapp.com' }
+                { name: 'Server 1 (Primary Node)', url: 'https://backend-1-ccb5dd48ab73.herokuapp.com' }
             ];
         }
 
@@ -1429,8 +1429,9 @@
             let html = '';
             servers.forEach(s => {
                 if (s.enabled !== false && s.url && s.url.trim() !== '') {
-                    const isSelected = s.url.toLowerCase() === current;
-                    html += `<option value="${s.url}" ${isSelected ? 'selected' : ''}>🌐 ${s.name}</option>`;
+                    const cleanOptUrl = s.url.trim().replace(/\/+$/, '');
+                    const isSelected = cleanOptUrl.toLowerCase() === current;
+                    html += `<option value="${cleanOptUrl}" ${isSelected ? 'selected' : ''}>🌐 ${s.name}</option>`;
                 }
             });
             select.innerHTML = html;

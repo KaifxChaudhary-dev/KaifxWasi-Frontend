@@ -1,6 +1,6 @@
 /**
  * =========================================================================
- * KAIF-MD CLUSTER CONFIGURATION (config.js)
+ * KAIF-MINI-BOT CLUSTER CONFIGURATION (config.js)
  * =========================================================================
  * 
  * Edit your 10 backend server URLs below for Vercel!
@@ -48,7 +48,7 @@ window.CLUSTER_CONFIG = {
         {
             id: 7,
             name: "Backend Server 07",
-            url: "https://backend-7-948d93d76b4b.herokuapp.com/",
+            url: "https://backend-7-948d93d76b4b.herokuapp.com",
             enabled: true
         },
         {
