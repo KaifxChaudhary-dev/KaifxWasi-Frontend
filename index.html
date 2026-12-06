@@ -3,78 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaif-Mini-Bot — Crimson VIP WhatsApp Bot Platform</title>
-    <meta name="description" content="Kaif-Mini-Bot is a luxury high-speed WhatsApp cloud bot automation platform featuring instant pairing, AI intelligence, and multi-node clusters. Powered By Kaif x Chaudhary.">
-    
+    <title>Kaif-Mini-Bot — VIP Cloud WhatsApp Pairing Dashboard</title>
+    <meta name="description" content="Kaif-Mini-Bot is an enterprise-grade WhatsApp cloud automation dashboard featuring instant 8-digit pairing, live QR scanning, 10-node auto-failover cluster telemetry, and 190+ plugins. Powered By Kaif x Chaudhary.">
+
     <!-- Google Fonts & Font Awesome 6 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         :root {
-            /* Deep Velvet Crimson & Obsidian Base */
-            --bg-deep: #070107;
-            --bg-surface: #0f020f;
-            --bg-card: rgba(22, 5, 23, 0.75);
-            --bg-card-hover: rgba(35, 8, 36, 0.9);
-            --bg-input: rgba(18, 3, 19, 0.95);
-            
-            /* Fiery Crimson & Hot Neon Pink Theme */
-            --neon-pink: #ff2d75;
-            --hot-pink: #ec4899;
-            --crimson: #ef4444;
-            --ruby: #dc2626;
-            --magenta: #d946ef;
+            --bg-canvas: #06070b;
+            --bg-elevated: #0c0e15;
+            --bg-panel: rgba(15, 17, 26, 0.82);
+            --bg-panel-hover: rgba(22, 25, 38, 0.92);
+            --bg-input: rgba(8, 10, 16, 0.92);
+
+            --crimson: #f43f5e;
+            --crimson-deep: #e11d48;
             --rose: #fb7185;
-            --gold: #fbbf24;
-            
-            --pink-glow: 0 0 35px rgba(255, 45, 117, 0.55);
-            --crimson-glow: 0 0 35px rgba(239, 68, 68, 0.55);
-            --ruby-border: rgba(255, 45, 117, 0.4);
-            
-            --text-pure: #ffffff;
-            --text-soft: #fecdd3;
-            --text-dim: #9f1239;
-            
-            --border-glass: rgba(255, 255, 255, 0.1);
-            --border-glow: rgba(255, 45, 117, 0.45);
+            --gold: #f59e0b;
+            --emerald: #10b981;
+            --sky: #38bdf8;
+
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-accent: rgba(244, 63, 94, 0.35);
+
             --radius-sm: 10px;
-            --radius-md: 16px;
-            --radius-lg: 28px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
             --radius-full: 9999px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-deep);
-            color: var(--text-pure);
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
             overflow-x: hidden;
             line-height: 1.6;
             min-height: 100vh;
             position: relative;
         }
 
-        /* -------------------------------------------------------------
-           CRIMSON & HOT PINK CANVAS PARTICLES & AMBIENT GLOW
-        ------------------------------------------------------------- */
+        /* Subtle Ambient Background */
         #particleCanvas {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100vw;
             height: 100vh;
             pointer-events: none;
             z-index: 0;
+            opacity: 0.55;
         }
 
         .ambient-canvas {
@@ -88,69 +80,52 @@
         .glow-mesh {
             position: absolute;
             inset: 0;
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(255, 45, 117, 0.3) 0%, transparent 45%),
-                radial-gradient(circle at 85% 30%, rgba(239, 68, 68, 0.28) 0%, transparent 50%),
-                radial-gradient(circle at 50% 85%, rgba(217, 70, 239, 0.22) 0%, transparent 50%);
-            filter: blur(65px);
+            background-image:
+                radial-gradient(circle at 14% 12%, rgba(244, 63, 94, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 86% 18%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 88%, rgba(225, 29, 72, 0.1) 0%, transparent 48%);
         }
 
         .cyber-grid {
             position: absolute;
             inset: 0;
-            background-image: 
-                linear-gradient(rgba(255, 45, 117, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 45, 117, 0.04) 1px, transparent 1px);
-            background-size: 45px 45px;
-            mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 80%);
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse 85% 65% at 50% 25%, black 15%, transparent 82%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 25%, black 15%, transparent 82%);
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1220px;
             margin: 0 auto;
             padding: 0 24px;
             position: relative;
             z-index: 1;
         }
 
-        /* -------------------------------------------------------------
-           VIBRANT CRIMSON & NEON PINK GRADIENTS
-        ------------------------------------------------------------- */
-        .gradient-crimson {
-            background: linear-gradient(135deg, #ffffff 0%, #ff758c 30%, #ff2d75 60%, #ef4444 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 200% auto;
-            animation: textShimmer 5s linear infinite;
-        }
-
-        .gradient-pink {
-            background: linear-gradient(135deg, #ffffff 0%, #f472b6 40%, #ec4899 100%);
+        .gradient-vip {
+            background: linear-gradient(135deg, #ffffff 0%, #fda4af 45%, #f43f5e 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .gradient-ruby {
-            background: linear-gradient(135deg, #fda4af 0%, #f43f5e 50%, #dc2626 100%);
+        .gradient-gold {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        @keyframes textShimmer {
-            to { background-position: 200% center; }
-        }
-
-        /* -------------------------------------------------------------
-           NAVIGATION BAR
-        ------------------------------------------------------------- */
+        /* Navbar */
         .navbar {
-            padding: 18px 0;
+            padding: 14px 0;
             position: sticky;
             top: 0;
-            background: rgba(7, 1, 7, 0.85);
-            backdrop-filter: blur(24px);
-            border-bottom: 1px solid rgba(255, 45, 117, 0.2);
+            background: rgba(6, 7, 11, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
             z-index: 100;
         }
 
@@ -158,6 +133,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 16px;
         }
 
         .brand-logo {
@@ -165,287 +141,333 @@
             align-items: center;
             gap: 12px;
             text-decoration: none;
-            color: var(--text-pure);
-            font-size: 22px;
-            font-weight: 900;
-            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
         }
 
         .brand-icon-box {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #ff2d75 0%, #ef4444 50%, #db2777 100%);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 20px;
-            box-shadow: 0 0 30px rgba(255, 45, 117, 0.7);
-            animation: pulseCrown 2.5s infinite alternate ease-in-out;
+            font-size: 17px;
+            box-shadow: 0 6px 20px rgba(244, 63, 94, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.18);
         }
 
-        @keyframes pulseCrown {
-            0% { transform: scale(1) rotate(0deg); box-shadow: 0 0 20px rgba(255, 45, 117, 0.6); }
-            100% { transform: scale(1.08) rotate(6deg); box-shadow: 0 0 40px rgba(239, 68, 68, 0.85); }
+        .brand-sub {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-top: -2px;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 32px;
+            gap: 28px;
             list-style: none;
         }
 
         .nav-link {
             text-decoration: none;
-            color: var(--text-soft);
-            font-size: 14.5px;
+            color: var(--text-muted);
+            font-size: 14px;
             font-weight: 600;
             transition: var(--transition);
-            position: relative;
         }
 
         .nav-link:hover {
-            color: #ffffff;
-            text-shadow: 0 0 15px rgba(255, 45, 117, 0.8);
-        }
-
-        .nav-link:hover::after {
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, #ff2d75, #ef4444);
-            border-radius: 99px;
+            color: var(--text-primary);
         }
 
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
-        /* -------------------------------------------------------------
-           HOT RED-PINK BUTTONS
-        ------------------------------------------------------------- */
+        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 13px 26px;
-            font-size: 14.5px;
+            gap: 8px;
+            padding: 10px 18px;
+            font-size: 13.5px;
             font-weight: 700;
-            border-radius: var(--radius-md);
+            border-radius: var(--radius-sm);
             cursor: pointer;
             transition: var(--transition);
             border: none;
             outline: none;
             text-decoration: none;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
+            white-space: nowrap;
         }
 
         .btn-crimson {
-            background: linear-gradient(135deg, #ff2d75 0%, #ef4444 50%, #db2777 100%);
-            background-size: 200% auto;
+            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
             color: white;
-            box-shadow: 0 8px 30px rgba(255, 45, 117, 0.55);
-            animation: gradientShift 4s infinite linear;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            box-shadow: 0 8px 24px rgba(244, 63, 94, 0.32);
         }
 
         .btn-crimson:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 45px rgba(255, 45, 117, 0.8);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 30px rgba(244, 63, 94, 0.48);
         }
 
         .btn-crimson:disabled {
             opacity: 0.6;
             cursor: not-allowed;
-            transform: none !important;
+            transform: none;
         }
 
         .btn-ghost {
-            background: rgba(255, 45, 117, 0.08);
-            color: var(--text-pure);
-            border: 1px solid rgba(255, 45, 117, 0.3);
-            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
         }
 
         .btn-ghost:hover {
-            background: rgba(255, 45, 117, 0.18);
-            border-color: rgba(255, 45, 117, 0.6);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 45, 117, 0.35);
+            background: rgba(255, 255, 255, 0.09);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.18);
         }
 
-        /* -------------------------------------------------------------
-           HERO SECTION & PAIRING CONSOLE
-        ------------------------------------------------------------- */
+        .btn-full {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 15px;
+            border-radius: var(--radius-md);
+        }
+
+        /* Hero & Dashboard Workspace */
         .hero-section {
-            padding: 45px 0 60px;
-            position: relative;
+            padding: 34px 0 44px;
         }
 
-        .crimson-badge-pill {
+        .hero-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 26px;
+            flex-wrap: wrap;
+        }
+
+        .vip-badge {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 8px 22px;
+            gap: 8px;
+            padding: 6px 14px;
             border-radius: var(--radius-full);
-            background: linear-gradient(135deg, rgba(255, 45, 117, 0.18) 0%, rgba(239, 68, 68, 0.18) 100%);
-            border: 1px solid rgba(255, 45, 117, 0.5);
-            box-shadow: 0 0 25px rgba(255, 45, 117, 0.35);
-            margin-bottom: 18px;
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            color: var(--rose);
+            text-transform: uppercase;
+            margin-bottom: 12px;
         }
 
         .pulse-live {
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: #ff2d75;
-            box-shadow: 0 0 16px #ff2d75;
-            animation: pulseDot 1.6s infinite;
+            background: var(--emerald);
+            box-shadow: 0 0 12px var(--emerald);
+            animation: pulseDot 1.8s infinite;
         }
 
         @keyframes pulseDot {
             0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.4); opacity: 0.5; }
+            50% { transform: scale(1.35); opacity: 0.55; }
         }
 
-        /* -------------------------------------------------------------
-           SPINNING CONIC BORDER PAIRING CARD (CRIMSON/PINK VIP)
-        ------------------------------------------------------------- */
-        .crimson-console-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(35px);
+        .hero-title {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            letter-spacing: -1.1px;
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+            max-width: 620px;
+        }
+
+        .hero-meta-pills {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .meta-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .meta-chip i {
+            color: var(--gold);
+        }
+
+        /* 2-Column Executive Workspace Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .glass-panel {
+            background: var(--bg-panel);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 38px 34px;
-            box-shadow: 0 35px 90px -20px rgba(0, 0, 0, 0.95);
+            box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.7);
             position: relative;
             overflow: hidden;
-            border: 1px solid rgba(255, 45, 117, 0.2);
         }
 
-        /* Spinning Neon Red-Pink Border */
-        .crimson-console-card::before {
+        .pairing-card {
+            padding: 28px;
+            border-color: rgba(244, 63, 94, 0.22);
+        }
+
+        .pairing-card::before {
             content: '';
             position: absolute;
-            inset: -2px;
-            border-radius: var(--radius-lg);
-            padding: 2px;
-            background: linear-gradient(135deg, #ff2d75, #ef4444, #ec4899, #fb7185, #ff2d75);
-            background-size: 300% 300%;
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            animation: borderSpin 6s infinite linear;
-            pointer-events: none;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--crimson), var(--gold), var(--crimson), transparent);
         }
 
-        @keyframes borderSpin {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* VIP Server Cluster Selector Bar (Safe - Friendly Name Only) */
-        .cluster-node-bar {
-            background: linear-gradient(135deg, rgba(255, 45, 117, 0.12) 0%, rgba(239, 68, 68, 0.08) 100%);
-            border: 1px solid rgba(255, 45, 117, 0.4);
-            border-radius: var(--radius-md);
-            padding: 12px 18px;
-            margin-bottom: 24px;
+        .panel-head {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
             gap: 12px;
-            box-shadow: inset 0 0 25px rgba(255, 45, 117, 0.1);
+        }
+
+        .panel-title {
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .panel-title i {
+            color: var(--crimson);
+        }
+
+        /* Server Selector Bar */
+        .cluster-node-bar {
+            background: rgba(8, 10, 16, 0.8);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
         }
 
         .cluster-node-info {
             display: flex;
             align-items: center;
             gap: 10px;
-            overflow: hidden;
-            flex: 1;
+            width: 100%;
+            min-width: 0;
         }
 
         .vip-node-pill {
-            font-size: 11.5px;
-            font-weight: 800;
-            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
             border-radius: var(--radius-full);
-            background: rgba(255, 45, 117, 0.25);
-            color: #ff2d75;
-            border: 1px solid rgba(255, 45, 117, 0.5);
+            background: rgba(244, 63, 94, 0.14);
+            color: var(--rose);
+            border: 1px solid rgba(244, 63, 94, 0.3);
             text-transform: uppercase;
             letter-spacing: 0.5px;
             flex-shrink: 0;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .vip-select-node {
             background: transparent;
             border: none;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 13.5px;
             outline: none;
             cursor: pointer;
             flex: 1;
+            min-width: 0;
             text-overflow: ellipsis;
-            white-space: nowrap;
-            overflow: hidden;
         }
 
         .vip-select-node option {
-            background: #180319;
+            background: #0f111a;
             color: white;
-            padding: 12px;
         }
 
         .node-ping-text {
-            font-family: 'Fira Code', monospace;
-            font-size: 12px;
-            color: #fb7185;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: var(--emerald);
+            font-weight: 600;
             flex-shrink: 0;
-            font-weight: 700;
-            text-shadow: 0 0 10px rgba(251, 113, 133, 0.6);
         }
 
-        /* Dual Pairing Mode Switcher */
+        /* Tabs */
         .pairing-tabs {
-            display: flex;
-            background: rgba(14, 2, 14, 0.9);
-            padding: 6px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: rgba(8, 10, 16, 0.85);
+            padding: 5px;
             border-radius: var(--radius-md);
-            border: 1px solid rgba(255, 45, 117, 0.25);
-            margin-bottom: 24px;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 20px;
             gap: 6px;
         }
 
         .pair-tab-btn {
-            flex: 1;
-            padding: 13px;
+            padding: 11px 14px;
             border: none;
             background: transparent;
-            color: var(--text-soft);
-            font-size: 14px;
+            color: var(--text-muted);
+            font-size: 13.5px;
             font-weight: 700;
-            border-radius: 12px;
+            border-radius: 10px;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -454,10 +476,14 @@
             transition: var(--transition);
         }
 
+        .pair-tab-btn:hover {
+            color: var(--text-primary);
+        }
+
         .pair-tab-btn.active {
-            background: linear-gradient(135deg, #ff2d75 0%, #ef4444 100%);
+            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
             color: white;
-            box-shadow: 0 4px 25px rgba(255, 45, 117, 0.6);
+            box-shadow: 0 4px 16px rgba(244, 63, 94, 0.35);
         }
 
         .pair-panel {
@@ -466,25 +492,32 @@
 
         .pair-panel.active {
             display: block;
-            animation: fadeInTab 0.35s ease;
+            animation: fadeInTab 0.25s ease;
         }
 
         @keyframes fadeInTab {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .input-box {
-            margin-bottom: 20px;
-            text-align: left;
+            margin-bottom: 16px;
         }
 
         .input-label {
-            display: block;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
             margin-bottom: 8px;
+        }
+
+        .input-hint {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
         .phone-input-group {
@@ -493,142 +526,130 @@
 
         .phone-icon {
             position: absolute;
-            left: 18px;
+            left: 16px;
             top: 50%;
             transform: translateY(-50%);
-            color: #ff2d75;
-            font-size: 18px;
+            color: var(--crimson);
+            font-size: 16px;
         }
 
         .custom-input {
             width: 100%;
             background: var(--bg-input);
-            border: 1px solid rgba(255, 45, 117, 0.3);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
-            padding: 16px 16px 16px 50px;
-            color: var(--text-pure);
-            font-size: 16px;
+            padding: 14px 16px 14px 44px;
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
             font-weight: 600;
             outline: none;
             transition: var(--transition);
         }
 
         .custom-input:focus {
-            border-color: #ff2d75;
-            box-shadow: 0 0 0 4px rgba(255, 45, 117, 0.3);
-            background: rgba(25, 4, 26, 0.95);
+            border-color: var(--crimson);
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2);
         }
 
-        .btn-full {
-            width: 100%;
-            padding: 16px;
-            font-size: 16px;
-        }
-
-        /* -------------------------------------------------------------
-           RESULT 8-DIGIT PAIRING CODE BOX (NEON PINK/RED GLOW)
-        ------------------------------------------------------------- */
+        /* Code Reveal Box */
         .code-reveal-box {
             display: none;
-            background: linear-gradient(135deg, rgba(255, 45, 117, 0.12) 0%, rgba(239, 68, 68, 0.12) 100%);
-            border: 2px dashed rgba(255, 45, 117, 0.7);
+            background: rgba(244, 63, 94, 0.07);
+            border: 1px dashed rgba(244, 63, 94, 0.55);
             border-radius: var(--radius-md);
-            padding: 26px;
+            padding: 22px;
             text-align: center;
-            margin-top: 24px;
-            animation: scaleIn 0.4s ease;
-            box-shadow: 0 0 40px rgba(255, 45, 117, 0.3);
+            margin-top: 20px;
+            animation: scaleIn 0.3s ease;
         }
 
         @keyframes scaleIn {
-            from { opacity: 0; transform: scale(0.95); }
+            from { opacity: 0; transform: scale(0.97); }
             to { opacity: 1; transform: scale(1); }
         }
 
         .code-header-text {
-            font-size: 12.5px;
-            font-weight: 800;
-            color: #ff2d75;
-            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--rose);
+            letter-spacing: 1.6px;
             text-transform: uppercase;
         }
 
         .code-string {
-            font-family: 'Fira Code', monospace;
-            font-size: 38px;
-            font-weight: 900;
-            letter-spacing: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: 6px;
             color: #ffffff;
-            margin: 12px 0 18px 0;
-            text-shadow: 0 0 25px #ff2d75, 0 0 45px #ef4444;
+            margin: 10px 0 16px;
+            text-shadow: 0 0 24px rgba(244, 63, 94, 0.45);
         }
 
         .btn-copy {
-            padding: 12px 26px;
+            padding: 10px 20px;
             border-radius: var(--radius-sm);
-            border: none;
-            background: linear-gradient(135deg, #ff2d75 0%, #ef4444 100%);
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
             color: white;
             font-weight: 700;
-            font-size: 14.5px;
+            font-size: 13px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             transition: var(--transition);
-            box-shadow: 0 6px 25px rgba(255, 45, 117, 0.5);
         }
 
         .btn-copy:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 35px rgba(255, 45, 117, 0.8);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.35);
         }
 
         .steps-card {
-            margin-top: 20px;
+            margin-top: 16px;
             text-align: left;
-            font-size: 13.5px;
-            color: var(--text-soft);
-            line-height: 1.7;
-            background: rgba(0, 0, 0, 0.6);
-            padding: 16px 20px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            background: rgba(6, 7, 11, 0.65);
+            padding: 14px 16px;
             border-radius: var(--radius-sm);
-            border: 1px solid rgba(255, 45, 117, 0.2);
+            border: 1px solid var(--border-subtle);
         }
 
         .steps-card ol {
-            margin-left: 20px;
+            margin-left: 18px;
             margin-top: 6px;
         }
 
         .steps-card strong {
-            color: #ff2d75;
+            color: var(--rose);
         }
 
-        /* -------------------------------------------------------------
-           HOT PINK LASER QR SCANNER
-        ------------------------------------------------------------- */
+        /* QR Scanner */
         .qr-wrapper {
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            padding: 10px 0;
+            padding: 8px 0;
         }
 
         .qr-frame {
-            width: 240px;
-            height: 240px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 2px dashed rgba(255, 45, 117, 0.6);
+            width: 230px;
+            height: 230px;
+            border-radius: 18px;
+            background: rgba(8, 10, 16, 0.8);
+            border: 1px dashed rgba(244, 63, 94, 0.55);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 0 40px rgba(255, 45, 117, 0.35);
+            padding: 10px;
         }
 
         .qr-laser-line {
@@ -636,67 +657,245 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, transparent, #ff2d75, #ef4444, #fb7185, transparent);
-            box-shadow: 0 0 20px #ff2d75;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--crimson), var(--gold), transparent);
+            box-shadow: 0 0 14px var(--crimson);
             animation: laserScan 2.2s infinite ease-in-out;
         }
 
         @keyframes laserScan {
-            0% { top: 5%; opacity: 0; }
+            0% { top: 6%; opacity: 0; }
             20% { opacity: 1; }
             80% { opacity: 1; }
-            100% { top: 95%; opacity: 0; }
+            100% { top: 94%; opacity: 0; }
         }
 
-        /* Connected State Screen */
+        /* Connected State */
         .connected-state-card {
             display: none;
             text-align: center;
-            padding: 24px 0;
+            padding: 24px 10px;
         }
 
         .connected-big-icon {
-            width: 86px;
-            height: 86px;
+            width: 72px;
+            height: 72px;
             border-radius: 50%;
-            background: rgba(255, 45, 117, 0.2);
-            border: 2px solid var(--neon-pink);
+            background: rgba(16, 185, 129, 0.14);
+            border: 2px solid var(--emerald);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 40px;
-            color: var(--neon-pink);
-            margin: 0 auto 20px;
-            box-shadow: 0 0 45px rgba(255, 45, 117, 0.6);
-            animation: bouncePop 0.5s ease;
+            font-size: 32px;
+            color: var(--emerald);
+            margin: 0 auto 16px;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.25);
         }
 
-        @keyframes bouncePop {
-            0% { transform: scale(0.4); opacity: 0; }
-            70% { transform: scale(1.15); }
-            100% { transform: scale(1); opacity: 1; }
+        /* Right Column: Telemetry & 10-Node Matrix */
+        .telemetry-panel {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
         }
 
-        /* -------------------------------------------------------------
-           HOT RED-PINK INTERACTIVE TERMINAL SIMULATOR
-        ------------------------------------------------------------- */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .kpi-box {
+            background: rgba(8, 10, 16, 0.72);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .kpi-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .node-matrix-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 310px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .node-matrix-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .node-matrix-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 99px;
+        }
+
+        .node-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background: rgba(8, 10, 16, 0.65);
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .node-row:hover {
+            border-color: rgba(244, 63, 94, 0.4);
+            background: rgba(244, 63, 94, 0.06);
+        }
+
+        .node-row.active-node {
+            border-color: rgba(16, 185, 129, 0.45);
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        .node-row.standby-node {
+            opacity: 0.55;
+            cursor: default;
+        }
+
+        .node-row-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .node-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .node-dot.online { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+        .node-dot.offline { background: var(--crimson); }
+        .node-dot.standby { background: var(--text-muted); }
+
+        .node-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .node-row-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+        }
+
+        .node-cap-pill {
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+        }
+
+        .node-ping-pill {
+            color: var(--emerald);
+            font-weight: 600;
+        }
+
+        /* Stats Strip */
+        .stats-section {
+            padding: 12px 0 44px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 22px 18px;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-accent);
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Terminal Simulator */
         .terminal-section {
-            padding: 40px 0 60px;
+            padding: 24px 0 54px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+            margin-bottom: 8px;
+        }
+
+        .section-desc {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto;
         }
 
         .terminal-card {
-            background: #110212;
-            border: 1px solid rgba(255, 45, 117, 0.4);
+            background: #08090f;
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
             overflow: hidden;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
         }
 
         .terminal-header {
-            background: rgba(255, 45, 117, 0.08);
-            padding: 14px 20px;
-            border-bottom: 1px solid rgba(255, 45, 117, 0.15);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--border-subtle);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -704,267 +903,206 @@
 
         .terminal-dots {
             display: flex;
-            gap: 8px;
+            gap: 7px;
         }
 
         .dot {
-            width: 12px;
-            height: 12px;
+            width: 11px;
+            height: 11px;
             border-radius: 50%;
         }
 
         .dot-red { background: #ef4444; }
-        .dot-pink { background: #ff2d75; }
-        .dot-purple { background: #d946ef; }
+        .dot-pink { background: #f59e0b; }
+        .dot-purple { background: #10b981; }
 
         .terminal-title {
-            font-family: 'Fira Code', monospace;
-            font-size: 13px;
-            color: var(--text-soft);
-            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
         }
 
         .terminal-body {
-            padding: 24px;
-            font-family: 'Fira Code', monospace;
-            font-size: 14px;
-            min-height: 220px;
-            color: #fce7f3;
-            line-height: 1.8;
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            min-height: 200px;
+            max-height: 300px;
+            color: #e2e8f0;
+            line-height: 1.75;
             overflow-y: auto;
         }
 
         .term-prompt {
-            color: #ff2d75;
+            color: var(--crimson);
             font-weight: 700;
         }
 
         .term-cmd {
-            color: #fb7185;
-            font-weight: 700;
+            color: #fda4af;
+            font-weight: 600;
         }
 
         .term-res {
-            color: #f43f5e;
-            margin-bottom: 12px;
+            color: #94a3b8;
+            margin-bottom: 10px;
         }
 
         .term-chips {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
-            padding: 16px 24px;
-            background: rgba(255, 45, 117, 0.03);
-            border-top: 1px solid rgba(255, 45, 117, 0.1);
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid var(--border-subtle);
         }
 
         .term-chip-btn {
-            background: rgba(255, 45, 117, 0.15);
-            border: 1px solid rgba(255, 45, 117, 0.4);
-            color: #f472b6;
-            padding: 6px 14px;
-            border-radius: var(--radius-sm);
-            font-family: 'Fira Code', monospace;
-            font-size: 12.5px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
             cursor: pointer;
             transition: var(--transition);
         }
 
         .term-chip-btn:hover {
-            background: #ff2d75;
+            background: var(--crimson);
+            border-color: var(--crimson);
             color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(255, 45, 117, 0.5);
-        }
-
-        /* -------------------------------------------------------------
-           STATS & FEATURES GRID
-        ------------------------------------------------------------- */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-bottom: 60px;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 45, 117, 0.2);
-            border-radius: var(--radius-md);
-            padding: 26px 20px;
-            text-align: center;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, #ff2d75, #ef4444);
-            opacity: 0;
-            transition: var(--transition);
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(255, 45, 117, 0.6);
-            box-shadow: 0 15px 35px rgba(255, 45, 117, 0.25);
-        }
-
-        .stat-card:hover::before {
-            opacity: 1;
-        }
-
-        .stat-number {
-            font-size: 38px;
-            font-weight: 900;
-            margin-bottom: 4px;
-            letter-spacing: -1px;
-        }
-
-        .stat-label {
-            font-size: 13.5px;
-            color: var(--text-soft);
-            font-weight: 700;
         }
 
         /* Commands Section */
         .commands-section {
-            padding: 40px 0 80px;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .section-title {
-            font-size: 34px;
-            font-weight: 900;
-            letter-spacing: -1px;
-            margin-bottom: 12px;
-        }
-
-        .section-desc {
-            font-size: 16px;
-            color: var(--text-soft);
-            max-width: 620px;
-            margin: 0 auto;
+            padding: 24px 0 70px;
         }
 
         .command-filters {
             display: flex;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 35px;
+            margin-bottom: 26px;
         }
 
         .filter-chip {
-            background: rgba(255, 45, 117, 0.08);
-            border: 1px solid rgba(255, 45, 117, 0.25);
-            color: var(--text-soft);
-            padding: 9px 22px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            padding: 8px 18px;
             border-radius: var(--radius-full);
-            font-size: 13.5px;
-            font-weight: 700;
+            font-size: 13px;
+            font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
         }
 
         .filter-chip.active, .filter-chip:hover {
-            background: linear-gradient(135deg, #ff2d75 0%, #ef4444 100%);
+            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
             color: white;
-            border-color: #ff2d75;
-            box-shadow: 0 4px 25px rgba(255, 45, 117, 0.6);
-            transform: translateY(-2px);
+            border-color: transparent;
         }
 
         .commands-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 16px;
         }
 
         .cmd-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 45, 117, 0.2);
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
-            padding: 24px;
+            padding: 20px;
             transition: var(--transition);
-            position: relative;
         }
 
         .cmd-card:hover {
-            border-color: rgba(255, 45, 117, 0.6);
-            transform: translateY(-4px);
-            background: var(--bg-card-hover);
-            box-shadow: 0 15px 35px rgba(255, 45, 117, 0.2);
+            border-color: var(--border-accent);
+            transform: translateY(-3px);
+            background: var(--bg-panel-hover);
         }
 
         .cmd-name {
-            font-family: 'Fira Code', monospace;
-            font-size: 15.5px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
             font-weight: 700;
-            color: #ff2d75;
+            color: var(--rose);
             margin-bottom: 8px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
         }
 
         .cmd-desc {
-            font-size: 13.5px;
-            color: var(--text-soft);
+            font-size: 13px;
+            color: var(--text-muted);
             line-height: 1.55;
         }
 
         /* Footer */
         .footer {
-            border-top: 1px solid rgba(255, 45, 117, 0.2);
-            padding: 50px 0 35px;
-            background: rgba(7, 1, 7, 0.95);
+            border-top: 1px solid var(--border-subtle);
+            padding: 40px 0 32px;
+            background: rgba(6, 7, 11, 0.96);
             text-align: center;
         }
 
         .footer-logo {
-            font-size: 24px;
-            font-weight: 900;
-            margin-bottom: 12px;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 14px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--rose);
         }
 
         .footer-copy {
-            font-size: 13.5px;
-            color: var(--text-dim);
-            margin-top: 16px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 8px;
         }
 
-        /* Toast Notification */
+        /* Toast */
         .toast {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: rgba(25, 4, 26, 0.95);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--neon-pink);
+            bottom: 24px;
+            right: 24px;
+            background: rgba(15, 17, 26, 0.96);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--crimson);
             color: white;
-            padding: 15px 24px;
+            padding: 13px 20px;
             border-radius: var(--radius-md);
-            font-weight: 700;
-            font-size: 14px;
-            box-shadow: 0 15px 40px rgba(255, 45, 117, 0.4);
+            font-weight: 600;
+            font-size: 13.5px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
             display: none;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             z-index: 10000;
-            animation: slideIn 0.3s ease;
+            animation: slideIn 0.25s ease;
         }
 
         @keyframes slideIn {
@@ -972,25 +1110,28 @@
             to { transform: translateX(0); opacity: 1; }
         }
 
-        /* Responsive Breakpoints */
+        /* Responsive */
         @media (max-width: 992px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
             .stats-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 768px) {
-            .nav-links, .nav-actions .btn-ghost {
+            .nav-links {
                 display: none;
             }
-            .crimson-console-card {
-                padding: 24px 18px;
+            .pairing-card, .telemetry-panel {
+                padding: 20px 16px;
             }
             .stats-grid {
                 grid-template-columns: 1fr;
             }
             .code-string {
-                font-size: 28px;
+                font-size: 26px;
                 letter-spacing: 4px;
             }
         }
@@ -998,192 +1139,235 @@
 </head>
 <body>
 
-    <!-- Red-Pink Particle Starfield Canvas -->
     <canvas id="particleCanvas"></canvas>
-
-    <!-- Glowing Crimson & Hot Pink Ambient Mesh -->
     <div class="ambient-canvas">
         <div class="glow-mesh"></div>
         <div class="cyber-grid"></div>
     </div>
 
-    <!-- Toast Notification Popup -->
+    <!-- Toast -->
     <div id="toast" class="toast">
-        <i class="fa-solid fa-circle-check" style="color: var(--neon-pink); font-size: 18px;"></i>
+        <i class="fa-solid fa-circle-check" style="color: var(--rose); font-size: 16px;"></i>
         <span id="toastMsg">Notification Message</span>
     </div>
 
-    <!-- Red-Pink Navigation Header -->
+    <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="container nav-inner">
             <a href="#" class="brand-logo">
                 <div class="brand-icon-box">
                     <i class="fa-solid fa-crown"></i>
                 </div>
-                <span>Kaif-Mini<span class="gradient-crimson">-Bot</span></span>
+                <div>
+                    <span>Kaif-Mini<span class="gradient-vip">-Bot</span></span>
+                    <span class="brand-sub">VIP Cloud Control Plane</span>
+                </div>
             </a>
 
             <ul class="nav-links">
-                <li><a href="#hero" class="nav-link">Home</a></li>
-                <li><a href="#hero" class="nav-link">Pair WhatsApp</a></li>
-                <li><a href="#terminal" class="nav-link">Live Terminal</a></li>
+                <li><a href="#hero" class="nav-link">Pairing Hub</a></li>
+                <li><a href="#clusterTelemetry" class="nav-link">Cluster Nodes</a></li>
+                <li><a href="#terminal" class="nav-link">Terminal</a></li>
                 <li><a href="#commands" class="nav-link">Plugins</a></li>
             </ul>
 
             <div class="nav-actions">
-                <a href="/admin.html" class="btn btn-ghost" title="Admin Cluster Dashboard">
-                    <i class="fa-solid fa-user-shield"></i> Admin Portal
+                <a href="https://whatsapp.com/channel/0029VbDMt1C3rZZaigDWAj1X" target="_blank" rel="noopener" class="btn btn-ghost">
+                    <i class="fa-brands fa-whatsapp"></i> Channel
                 </a>
-                <a href="#hero" class="btn btn-crimson">
-                    <i class="fa-solid fa-bolt"></i> Pair WhatsApp
+                <a href="/admin.html" class="btn btn-crimson" title="Admin Cluster Dashboard">
+                    <i class="fa-solid fa-shield-halved"></i> Admin Console
                 </a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section (PAIRING & QR CODE PORTAL) -->
+    <!-- Main Dashboard Hero -->
     <section class="hero-section" id="hero">
-        <div class="container" style="max-width: 660px;">
-            
-            <!-- Brand Status Header -->
-            <div style="text-align: center; margin-bottom: 28px;">
-                <div class="crimson-badge-pill">
-                    <div class="pulse-live"></div>
-                    <span style="font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #ff2d75; text-transform: uppercase;" id="heroCapacity">
-                        CRIMSON VIP CLUSTER LIVE
-                    </span>
+        <div class="container">
+            <div class="hero-header">
+                <div>
+                    <div class="vip-badge">
+                        <div class="pulse-live"></div>
+                        <span id="heroCapacity">CLUSTER ONLINE • AUTO LOAD-BALANCED</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Link Your Bot in <span class="gradient-vip">Seconds</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Enterprise 10-node Heroku cluster with automatic failover, instant 8-digit pairing codes, live laser QR linking, and 190+ automated WhatsApp plugins.
+                    </p>
                 </div>
-                <h1 style="font-size: clamp(32px, 5vw, 46px); font-weight: 900; letter-spacing: -1.5px; margin-bottom: 8px;">
-                    Kaif-Mini<span class="gradient-crimson">-Bot Portal</span>
-                </h1>
-                <p style="color: var(--text-soft); font-size: 15.5px;">
-                    High-Speed Cloud WhatsApp Bot Pairing & Automation Infrastructure
-                </p>
+
+                <div class="hero-meta-pills">
+                    <div class="meta-chip"><i class="fa-solid fa-bolt"></i> Auto-Failover Routing</div>
+                    <div class="meta-chip"><i class="fa-solid fa-database"></i> MongoDB Session Sync</div>
+                </div>
             </div>
 
-            <!-- THE RED/PINK VIP PAIRING CONSOLE CARD -->
-            <div class="crimson-console-card">
-                
-                <!-- Clean Public Server Node Selector (Users Can Only Switch Server Nodes) -->
-                <div class="cluster-node-bar" style="display: flex; align-items: center; gap: 10px; margin-bottom: 22px;">
-                    <div class="cluster-node-info" style="display: flex; align-items: center; gap: 8px; width: 100%;">
-                        <div class="vip-node-pill">
-                            <i class="fa-solid fa-server"></i> Node
+            <div class="dashboard-grid">
+                <!-- Left: Pairing Console -->
+                <div class="glass-panel pairing-card">
+                    <div class="panel-head">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-link"></i> WhatsApp Device Pairing
                         </div>
-                        <select id="publicServerSelect" class="vip-select-node" style="flex: 1; cursor: pointer;" onchange="onPublicServerChange(this.value)" title="Select Server Node">
-                            <!-- Populated dynamically with friendly server names -->
-                        </select>
-                        <span class="node-ping-text" id="activeServerPing" style="font-family: monospace; font-size: 12px; font-weight: 700;">(12ms)</span>
+                        <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Zero-Config Cloud Link</span>
+                    </div>
+
+                    <!-- Server Selector -->
+                    <div class="cluster-node-bar">
+                        <div class="cluster-node-info">
+                            <div class="vip-node-pill">
+                                <i class="fa-solid fa-server"></i> Node
+                            </div>
+                            <select id="publicServerSelect" class="vip-select-node" onchange="onPublicServerChange(this.value)" title="Select Server Node"></select>
+                            <span class="node-ping-text" id="activeServerPing">(Checking...)</span>
+                        </div>
+                    </div>
+
+                    <!-- Connected Screen -->
+                    <div id="connectedScreen" class="connected-state-card">
+                        <div class="connected-big-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 6px;">WhatsApp Bot Connected</h3>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 22px;" id="connectedPhoneText">
+                            Your WhatsApp bot session is online and active in cloud memory.
+                        </p>
+                        <button class="btn btn-ghost" style="width: 100%; border-color: var(--border-accent); color: var(--rose);" onclick="resetForm()">
+                            <i class="fa-solid fa-user-plus"></i> Pair Another Account
+                        </button>
+                    </div>
+
+                    <!-- Pairing Form -->
+                    <div id="pairingFormArea">
+                        <div class="pairing-tabs">
+                            <button class="pair-tab-btn active" id="tabPairBtn" onclick="switchTab('pair')">
+                                <i class="fa-solid fa-key"></i> 8-Digit Pairing Code
+                            </button>
+                            <button class="pair-tab-btn" id="tabQrBtn" onclick="switchTab('qr')">
+                                <i class="fa-solid fa-qrcode"></i> Laser QR Scan
+                            </button>
+                        </div>
+
+                        <div class="pair-panel active" id="pairPanel">
+                            <div class="input-box">
+                                <label class="input-label">
+                                    <span>WhatsApp Number</span>
+                                    <span class="input-hint">Include country code (no +)</span>
+                                </label>
+                                <div class="phone-input-group">
+                                    <i class="fa-solid fa-phone phone-icon"></i>
+                                    <input type="text" id="phoneInput" class="custom-input" placeholder="e.g. 923453684061" onkeypress="if(event.key==='Enter') generatePairingCode()" />
+                                </div>
+                            </div>
+
+                            <button class="btn btn-crimson btn-full" id="getPairingCodeBtn" onclick="generatePairingCode()">
+                                <i class="fa-solid fa-paper-plane"></i> Generate VIP Pairing Code
+                            </button>
+
+                            <div id="codeDisplayArea" class="code-reveal-box">
+                                <div class="code-header-text">Your 8-Digit Linking Code</div>
+                                <div class="code-string" id="pairingCodeVal">----</div>
+                                <button class="btn-copy" onclick="copyCode()">
+                                    <i class="fa-solid fa-copy"></i> Copy Code
+                                </button>
+
+                                <div class="steps-card">
+                                    <strong>Link on WhatsApp in 4 quick steps:</strong>
+                                    <ol>
+                                        <li>Open <strong>WhatsApp</strong> on your mobile device.</li>
+                                        <li>Go to <strong>Settings ➔ Linked Devices ➔ Link a Device</strong>.</li>
+                                        <li>Tap <strong>Link with phone number instead</strong>.</li>
+                                        <li>Enter the 8-digit code displayed above.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pair-panel" id="qrPanel">
+                            <div class="qr-wrapper">
+                                <div class="qr-frame" id="qrBoxContainer">
+                                    <div class="qr-laser-line"></div>
+                                    <i class="fa-solid fa-qrcode fa-3x" style="color: var(--text-muted);"></i>
+                                </div>
+                                <p style="color: var(--text-muted); font-size: 13.5px; margin-bottom: 16px;">
+                                    Scan with WhatsApp Linked Devices camera to connect immediately.
+                                </p>
+                                <button class="btn btn-ghost" onclick="refreshQR()">
+                                    <i class="fa-solid fa-rotate-right"></i> Refresh Laser QR
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Connected State Screen -->
-                <div id="connectedScreen" class="connected-state-card">
-                    <div class="connected-big-icon">
-                        <i class="fa-solid fa-check"></i>
-                    </div>
-                    <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 6px; color: white;">WhatsApp Bot Connected!</h3>
-                    <p style="color: var(--text-soft); font-size: 14.5px; margin-bottom: 24px;" id="connectedPhoneText">
-                        Your WhatsApp bot session is currently online and active in cloud memory.
-                    </p>
-                    <button class="btn btn-ghost" style="color: #ff2d75; border-color: rgba(255, 45, 117, 0.4); width: 100%;" onclick="resetForm()">
-                        <i class="fa-solid fa-user-plus"></i> Pair Another Account
-                    </button>
-                </div>
-
-                <!-- Pairing Form Area -->
-                <div id="pairingFormArea">
-                    <!-- Tab Switcher -->
-                    <div class="pairing-tabs">
-                        <button class="pair-tab-btn active" id="tabPairBtn" onclick="switchTab('pair')">
-                            <i class="fa-solid fa-key"></i> 8-Digit Pairing Code
-                        </button>
-                        <button class="pair-tab-btn" id="tabQrBtn" onclick="switchTab('qr')">
-                            <i class="fa-solid fa-qrcode"></i> Laser QR Scan
+                <!-- Right: Live 10-Node Cluster Telemetry -->
+                <div class="glass-panel telemetry-panel" id="clusterTelemetry">
+                    <div class="panel-head" style="margin-bottom: 0;">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-network-wired" style="color: var(--gold);"></i> 10-Node Cluster Matrix
+                        </div>
+                        <button class="btn btn-ghost" style="padding: 6px 12px; font-size: 12px;" onclick="refreshLiveNodeMatrix()">
+                            <i class="fa-solid fa-arrows-rotate"></i> Scan
                         </button>
                     </div>
 
-                    <!-- Pairing Code Tab -->
-                    <div class="pair-panel active" id="pairPanel">
-                        <div class="input-box">
-                            <label class="input-label">Enter WhatsApp Phone Number (With Country Code):</label>
-                            <div class="phone-input-group">
-                                <i class="fa-solid fa-phone phone-icon"></i>
-                                <input type="text" id="phoneInput" class="custom-input" placeholder="e.g. 923453684061" onkeypress="if(event.key==='Enter') generatePairingCode()" />
-                            </div>
+                    <div class="kpi-row">
+                        <div class="kpi-box">
+                            <div class="kpi-label">Nodes Online</div>
+                            <div class="kpi-val" id="kpiOnlineNodes">-- / 10</div>
                         </div>
-
-                        <button class="btn btn-crimson btn-full" id="getPairingCodeBtn" onclick="generatePairingCode()">
-                            <i class="fa-solid fa-paper-plane"></i> Get Crimson Pairing Code
-                        </button>
-
-                        <div id="codeDisplayArea" class="code-reveal-box">
-                            <div class="code-header-text">YOUR 8-DIGIT PAIRING CODE</div>
-                            <div class="code-string" id="pairingCodeVal">----</div>
-                            <button class="btn-copy" onclick="copyCode()">
-                                <i class="fa-solid fa-copy"></i> Copy Code
-                            </button>
-
-                            <div class="steps-card">
-                                <strong>How to link on your WhatsApp:</strong>
-                                <ol>
-                                    <li>Open <strong>WhatsApp</strong> on your phone.</li>
-                                    <li>Go to <strong>Settings ➔ Linked Devices ➔ Link a Device</strong>.</li>
-                                    <li>Tap <strong>Link with phone number instead</strong>.</li>
-                                    <li>Enter the 8-digit code shown above.</li>
-                                </ol>
-                            </div>
+                        <div class="kpi-box">
+                            <div class="kpi-label">Active Sessions</div>
+                            <div class="kpi-val" id="kpiActiveBots">--</div>
                         </div>
                     </div>
 
-                    <!-- QR Code Tab -->
-                    <div class="pair-panel" id="qrPanel">
-                        <div class="qr-wrapper">
-                            <div class="qr-frame" id="qrBoxContainer">
-                                <div class="qr-laser-line"></div>
-                                <i class="fa-solid fa-qrcode fa-3x" style="color: var(--text-dim);"></i>
-                            </div>
-                            <p style="color: var(--text-soft); font-size: 14px; margin-bottom: 18px;">
-                                Point your WhatsApp camera to scan and link instantly.
-                            </p>
-                            <button class="btn btn-ghost" onclick="refreshQR()">
-                                <i class="fa-solid fa-rotate-right"></i> Refresh Laser QR
-                            </button>
+                    <div class="node-matrix-list" id="liveClusterGrid">
+                        <div style="font-size: 13px; color: var(--text-muted); text-align: center; padding: 24px 0;">
+                            <i class="fa-solid fa-spinner fa-spin"></i> Scanning backend nodes...
                         </div>
+                    </div>
+
+                    <div style="font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+                        <span>Click any online node to switch</span>
+                        <a href="/admin.html" style="color: var(--rose); text-decoration: none; font-weight: 700;">Manage 10 Slots →</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Stats Section -->
+    <!-- Stats Strip -->
     <section class="stats-section">
         <div class="container stats-grid">
             <div class="stat-card">
-                <div class="stat-number gradient-crimson">80+</div>
-                <div class="stat-label">Multi-Cluster Concurrency</div>
+                <div class="stat-number gradient-vip">10 Nodes</div>
+                <div class="stat-label">Auto-Balanced Heroku Cluster</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number gradient-pink">100+</div>
-                <div class="stat-label">VIP Bot Features & Plugins</div>
+                <div class="stat-number gradient-gold">190+</div>
+                <div class="stat-label">Modular Automation Plugins</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number gradient-ruby">0ms</div>
-                <div class="stat-label">In-Memory Command Speed</div>
+                <div class="stat-number gradient-vip">Dual API</div>
+                <div class="stat-label">JanuxYT + RedX Priority Engine</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number gradient-crimson">99.9%</div>
-                <div class="stat-label">Cloud Dyno Uptime</div>
+                <div class="stat-number gradient-gold">99.9%</div>
+                <div class="stat-label">MongoDB Session Persistence</div>
             </div>
         </div>
     </section>
 
-    <!-- Interactive Red-Pink Terminal Simulator -->
+    <!-- Interactive Terminal Simulator -->
     <section class="terminal-section" id="terminal">
-        <div class="container" style="max-width: 850px;">
+        <div class="container" style="max-width: 880px;">
             <div class="section-header">
-                <h2 class="section-title">Interactive Bot Terminal Simulator</h2>
-                <p class="section-desc">Test real bot commands in live simulated WhatsApp execution environment.</p>
+                <h2 class="section-title">Live Command Simulator</h2>
+                <p class="section-desc">Preview real Kaif-Mini-Bot responses directly in your browser.</p>
             </div>
 
             <div class="terminal-card">
@@ -1193,69 +1377,65 @@
                         <div class="dot dot-pink"></div>
                         <div class="dot dot-purple"></div>
                     </div>
-                    <div class="terminal-title">kaif-mini-bot-simulator ~ /bin/bash</div>
-                    <i class="fa-solid fa-terminal" style="color: #ff2d75;"></i>
+                    <div class="terminal-title">kaif-mini-bot ~ zsh</div>
+                    <i class="fa-solid fa-terminal" style="color: var(--crimson);"></i>
                 </div>
                 <div class="terminal-body" id="termOutput">
-                    <div class="term-res">🌹 Kaif-Mini-Bot Crimson VIP Engine v7.0.0 [Ready]</div>
-                    <div class="term-res">Type or click command buttons below to simulate live WhatsApp responses.</div>
+                    <div class="term-res">⚡ Kaif-Mini-Bot VIP Engine v7.0.0 initialized. Select a command below to test.</div>
                 </div>
                 <div class="term-chips">
                     <button class="term-chip-btn" onclick="runSimCommand('.ping')">.ping</button>
                     <button class="term-chip-btn" onclick="runSimCommand('.menu')">.menu</button>
-                    <button class="term-chip-btn" onclick="runSimCommand('.tagall')">.tagall</button>
-                    <button class="term-chip-btn" onclick="runSimCommand('.ai Tell me a joke')">.ai joke</button>
+                    <button class="term-chip-btn" onclick="runSimCommand('.play Jhol')">.play Jhol</button>
                     <button class="term-chip-btn" onclick="runSimCommand('.video Alan Walker')">.video</button>
+                    <button class="term-chip-btn" onclick="runSimCommand('.ai Explain quantum computing')">.ai</button>
+                    <button class="term-chip-btn" onclick="runSimCommand('.tagall')">.tagall</button>
                     <button class="term-chip-btn" onclick="runSimCommand('.bgm')">.bgm</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Commands Explorer Section -->
+    <!-- Plugin Arsenal -->
     <section class="commands-section" id="commands">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">VIP Plugin & Command Arsenal</h2>
-                <p class="section-desc">Explore our rich library of WhatsApp automation plugins ready to execute.</p>
+                <h2 class="section-title">VIP Plugin &amp; Engine Arsenal</h2>
+                <p class="section-desc">High-speed downloaders, AI intelligence, group protection, and channel swarm tools.</p>
             </div>
 
             <div class="command-filters">
                 <button class="filter-chip active" onclick="filterCommands('all', this)">All Plugins</button>
-                <button class="filter-chip" onclick="filterCommands('media', this)">Media & Video</button>
-                <button class="filter-chip" onclick="filterCommands('group', this)">Group Guardian</button>
-                <button class="filter-chip" onclick="filterCommands('audio', this)">BGM & Audio</button>
-                <button class="filter-chip" onclick="filterCommands('ai', this)">AI & Utility</button>
+                <button class="filter-chip" onclick="filterCommands('media', this)">Media &amp; Video</button>
+                <button class="filter-chip" onclick="filterCommands('ai', this)">AI &amp; Vision</button>
+                <button class="filter-chip" onclick="filterCommands('group', this)">Group &amp; Channel</button>
+                <button class="filter-chip" onclick="filterCommands('audio', this)">Audio &amp; Tools</button>
             </div>
 
             <div class="commands-grid" id="commandsGrid">
-                <!-- Media -->
                 <div class="cmd-card" data-category="media">
-                    <div class="cmd-name"><i class="fa-brands fa-youtube" style="color: #ef4444;"></i> .video / .play</div>
-                    <div class="cmd-desc">High-speed YouTube video and audio streamer with multi-instance Invidious fallback.</div>
+                    <div class="cmd-name"><i class="fa-brands fa-youtube" style="color: #ef4444;"></i> .play / .video / .yt</div>
+                    <div class="cmd-desc">YouTube MP3 &amp; 720p MP4 downloader powered by JanuxYT (1st), RedX Universal (2nd), and multi-engine fallbacks.</div>
                 </div>
                 <div class="cmd-card" data-category="media">
-                    <div class="cmd-name"><i class="fa-brands fa-instagram" style="color: #ff2d75;"></i> .ig / .instagram</div>
-                    <div class="cmd-desc">Instant Instagram reels and post video downloader with 1080p stream support.</div>
+                    <div class="cmd-name"><i class="fa-brands fa-instagram" style="color: #f43f5e;"></i> .ig / .tt / .fb</div>
+                    <div class="cmd-desc">No-watermark TikTok, Instagram Reels, Facebook HD videos, Twitter/X, Pinterest, and CapCut downloads.</div>
                 </div>
-                <!-- Group -->
-                <div class="cmd-card" data-category="group">
-                    <div class="cmd-name"><i class="fa-solid fa-bullhorn" style="color: #fb7185;"></i> .tagall / .mention</div>
-                    <div class="cmd-desc">Admin mass announcement tagger with custom audio replies and emojis.</div>
-                </div>
-                <div class="cmd-card" data-category="group">
-                    <div class="cmd-name"><i class="fa-solid fa-shield-virus" style="color: #f43f5e;"></i> .antilink / .antibot</div>
-                    <div class="cmd-desc">Automated group spam shield that detects and removes malicious links and rogue bots.</div>
-                </div>
-                <!-- Audio -->
-                <div class="cmd-card" data-category="audio">
-                    <div class="cmd-name"><i class="fa-solid fa-music" style="color: #ec4899;"></i> .bgm add &lt;trigger&gt;</div>
-                    <div class="cmd-desc">Custom keyword-triggered background voice notes with Catbox/Uguu CDN fallbacks.</div>
-                </div>
-                <!-- AI -->
                 <div class="cmd-card" data-category="ai">
-                    <div class="cmd-name"><i class="fa-solid fa-wand-magic-sparkles" style="color: #ff2d75;"></i> .ai / .gpt</div>
-                    <div class="cmd-desc">Direct intelligent conversational responses powered by Gemini & GPT models.</div>
+                    <div class="cmd-name"><i class="fa-solid fa-wand-magic-sparkles" style="color: #f59e0b;"></i> .ai / .gpt / .imagine</div>
+                    <div class="cmd-desc">Multi-model Gemini, DeepSeek &amp; GPT chat assistant plus Flux AI image generation and vision analysis (.see).</div>
+                </div>
+                <div class="cmd-card" data-category="group">
+                    <div class="cmd-name"><i class="fa-solid fa-shield-halved" style="color: #10b981;"></i> .antilink / .antibot</div>
+                    <div class="cmd-desc">Automated group moderation, anti-delete recovery, anti-viewonce unlock (.vv), and mass tagging (.tagall).</div>
+                </div>
+                <div class="cmd-card" data-category="group">
+                    <div class="cmd-name"><i class="fa-solid fa-bullhorn" style="color: #38bdf8;"></i> .ch / .newsletter</div>
+                    <div class="cmd-desc">Multi-server WhatsApp Channel swarm reactions, poll voting, and automatic channel forwarding headers.</div>
+                </div>
+                <div class="cmd-card" data-category="audio">
+                    <div class="cmd-name"><i class="fa-solid fa-music" style="color: #ec4899;"></i> .bgm / .sticker / .apk</div>
+                    <div class="cmd-desc">Keyword-triggered BGM voice notes, animated WebP stickers, MediaFire/GDrive/APK downloads, and URL tools.</div>
                 </div>
             </div>
         </div>
@@ -1265,14 +1445,19 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-logo">
-                Kaif-Mini<span class="gradient-crimson">-Bot</span>
+                Kaif-Mini<span class="gradient-vip">-Bot</span>
             </div>
-            <p style="color: var(--text-soft); font-size: 14px;">Next-Generation Multi-Tenant WhatsApp Automation Infrastructure</p>
+            <p style="color: var(--text-muted); font-size: 13.5px;">Enterprise Multi-Node WhatsApp Automation Dashboard</p>
+            <div class="footer-links">
+                <a href="https://whatsapp.com/channel/0029VbDMt1C3rZZaigDWAj1X" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Official Channel</a>
+                <a href="/admin.html"><i class="fa-solid fa-shield-halved"></i> Cluster Admin</a>
+                <a href="https://github.com/KaifxChaudhary-dev/Kaif-Mini-Bot-Backend" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Backend Repo</a>
+            </div>
             <p class="footer-copy">© 2026 Kaif-Mini-Bot. Powered By Kaif x Chaudhary.</p>
         </div>
     </footer>
 
-    <!-- Interactive Red/Pink Particle Script -->
+    <!-- Subtle Ambient Particle Script -->
     <script>
         const canvas = document.getElementById('particleCanvas');
         const ctx = canvas.getContext('2d');
@@ -1289,10 +1474,10 @@
             constructor() {
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2.5 + 0.6;
-                this.speedX = (Math.random() - 0.5) * 0.7;
-                this.speedY = (Math.random() - 0.5) * 0.7;
-                this.color = ['rgba(255, 45, 117, 0.85)', 'rgba(239, 68, 68, 0.85)', 'rgba(251, 113, 133, 0.85)', 'rgba(236, 72, 153, 0.85)'][Math.floor(Math.random() * 4)];
+                this.size = Math.random() * 1.8 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.35;
+                this.speedY = (Math.random() - 0.5) * 0.35;
+                this.color = ['rgba(244, 63, 94, 0.55)', 'rgba(245, 158, 11, 0.4)', 'rgba(251, 113, 133, 0.45)'][Math.floor(Math.random() * 3)];
             }
             update() {
                 this.x += this.speedX;
@@ -1310,40 +1495,35 @@
 
         function initParticles() {
             particles = [];
-            const count = Math.min(window.innerWidth / 15, 65);
-            for (let i = 0; i < count; i++) {
-                particles.push(new Particle());
-            }
+            const count = Math.min(window.innerWidth / 24, 45);
+            for (let i = 0; i < count; i++) particles.push(new Particle());
         }
         initParticles();
 
         function animateParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
+            particles.forEach(p => { p.update(); p.draw(); });
             requestAnimationFrame(animateParticles);
         }
         animateParticles();
 
-        /* Interactive Terminal Simulator */
         function runSimCommand(cmd) {
             const out = document.getElementById('termOutput');
-            out.innerHTML += `<div style="margin-top: 10px;"><span class="term-prompt">user@whatsapp:~$</span> <span class="term-cmd">${cmd}</span></div>`;
-            
+            out.innerHTML += `<div style="margin-top: 8px;"><span class="term-prompt">kaif@whatsapp:~$</span> <span class="term-cmd">${cmd}</span></div>`;
+
             let reply = '';
-            if (cmd === '.ping') reply = '🏓 Pong! ⚡ Latency: 16ms | Speed: Ultra-Fast';
-            else if (cmd === '.menu') reply = '📋 [Kaif-Mini-Bot VIP Menu]\n✨ AI, Media, Group, Audio, Admin Tools (100+ Commands Active)';
-            else if (cmd === '.tagall') reply = '📢 [GROUP ANNOUNCEMENT] Tagging all 45 members with audio trigger!';
-            else if (cmd.startsWith('.ai')) reply = '🤖 [Gemini AI Response]: Why do programmers prefer dark mode? Because light attracts bugs!';
-            else if (cmd.startsWith('.video')) reply = '🎬 Searching YouTube... Found [Alan Walker - Faded] ➔ Streaming 1080p MP4!';
-            else if (cmd === '.bgm') reply = '🎵 [BGM Engine]: 45 custom keyword voice notes loaded & active!';
+            if (cmd === '.ping') reply = '⚡ Pong! 46ms | RAM: 118 MB | Powered By Kaif x Chaudhary';
+            else if (cmd === '.menu') reply = '📋 [Kaif-Mini-Bot VIP Menu] — 190+ Commands Active (Media, AI, Group, Channel, Tools)';
+            else if (cmd.startsWith('.play')) reply = '🎵 [JanuxYT Priority 1] Found "Jhol - Coke Studio" ➔ Streaming 128kbps MP3!';
+            else if (cmd.startsWith('.video')) reply = '🎬 [YouTube Engine] Preparing 720p HD MP4 stream for Alan Walker...';
+            else if (cmd.startsWith('.ai')) reply = '🤖 [Gemini Pro] Quantum computing uses qubits that leverage superposition & entanglement.';
+            else if (cmd === '.tagall') reply = '📢 [Group Guardian] Mentioned all active group members cleanly.';
+            else if (cmd === '.bgm') reply = '🎶 [BGM Engine] Triggered custom voice note library (Zero RAM Overhead).';
 
             setTimeout(() => {
-                out.innerHTML += `<div class="term-res">${reply.replace(/\n/g, '<br/>')}</div>`;
+                out.innerHTML += `<div class="term-res">${reply}</div>`;
                 out.scrollTop = out.scrollHeight;
-            }, 350);
+            }, 180);
         }
     </script>
 
@@ -1351,54 +1531,15 @@
     <script src="config.js"></script>
     <script src="servers.js"></script>
 
-    <!-- JavaScript Application Core -->
     <script>
         let PRIMARY_DEFAULT_BACKEND = 'https://backend-1-ccb5dd48ab73.herokuapp.com';
-        let DEFAULT_CLUSTER_SERVERS = (typeof DEFAULT_SERVERS !== 'undefined' && Array.isArray(DEFAULT_SERVERS)) ? DEFAULT_SERVERS : [
-            { name: 'Server 1 (Primary Node)', url: PRIMARY_DEFAULT_BACKEND }
-        ];
-
-        async function loadGlobalConfigFile() {
-            try {
-                if (typeof loadConfigOnBoot === 'function') {
-                    await loadConfigOnBoot();
-                }
-
-                // 1. Check for manual server override (?server=...)
-                const params = new URLSearchParams(window.location.search);
-                const queryUrl = params.get('server') || params.get('backend');
-                if (queryUrl) {
-                    const clean = queryUrl.replace(/\/+$/, '');
-                    localStorage.setItem('kaif_backend_url', clean);
-                    localStorage.setItem('backend_url', clean);
-                    populatePublicServerDropdown();
-                    return;
-                }
-
-                // 2. Intelligent Auto Load-Balancer: Connect to best available free node
-                if (typeof findBestAvailableServer === 'function') {
-                    const optimal = await findBestAvailableServer();
-                    if (optimal && optimal.server && optimal.server.url) {
-                        const cleanOpt = optimal.server.url.replace(/\/+$/, '');
-                        localStorage.setItem('kaif_backend_url', cleanOpt);
-                        localStorage.setItem('backend_url', cleanOpt);
-                        console.log(`⚡ [AUTO-BALANCER] Connected to: ${optimal.server.name} (${optimal.health.activeCount}/${optimal.health.maxSessions} bots, ${optimal.health.pingMs}ms)`);
-                    }
-                }
-
-                populatePublicServerDropdown();
-            } catch (e) {
-                console.error('Config load error:', e);
-                populatePublicServerDropdown();
-            }
-        }
 
         function getSavedServersList() {
             if (typeof getBackendServers === 'function') {
                 return getBackendServers();
             }
             return window.DEFAULT_SERVERS || [
-                { name: 'Server 1 (Primary Node)', url: 'https://backend-1-ccb5dd48ab73.herokuapp.com' }
+                { id: 1, name: 'Backend Server 01 (Primary)', url: PRIMARY_DEFAULT_BACKEND, enabled: true }
             ];
         }
 
@@ -1415,7 +1556,7 @@
             let url = localStorage.getItem('kaif_backend_url') || localStorage.getItem('backend_url');
             if (!url) {
                 const servers = getSavedServersList();
-                url = servers[0]?.url || PRIMARY_DEFAULT_BACKEND;
+                url = servers.find(s => s && s.url)?.url || PRIMARY_DEFAULT_BACKEND;
             }
             return (url || PRIMARY_DEFAULT_BACKEND).replace(/\/+$/, '');
         }
@@ -1431,7 +1572,7 @@
                 if (s.enabled !== false && s.url && s.url.trim() !== '') {
                     const cleanOptUrl = s.url.trim().replace(/\/+$/, '');
                     const isSelected = cleanOptUrl.toLowerCase() === current;
-                    html += `<option value="${cleanOptUrl}" ${isSelected ? 'selected' : ''}>🌐 ${s.name}</option>`;
+                    html += `<option value="${cleanOptUrl}" ${isSelected ? 'selected' : ''}>${s.name}</option>`;
                 }
             });
             select.innerHTML = html;
@@ -1440,17 +1581,127 @@
 
         function onPublicServerChange(val) {
             if (val) {
-                localStorage.setItem('kaif_backend_url', val);
-                localStorage.setItem('backend_url', val);
-                testServerPing(val);
+                const clean = val.replace(/\/+$/, '');
+                localStorage.setItem('kaif_backend_url', clean);
+                localStorage.setItem('backend_url', clean);
+                testServerPing(clean);
                 fetchGlobalCapacity();
+                renderLiveNodeMatrixFromCache();
                 const selName = document.getElementById('publicServerSelect')?.selectedOptions[0]?.text || 'server node';
-                showToast(`✅ Switched to ${selName}`, true);
+                showToast(`Switched to ${selName}`, true);
+            }
+        }
+
+        let lastNodeHealthMap = {};
+
+        function renderLiveNodeMatrixFromCache() {
+            const grid = document.getElementById('liveClusterGrid');
+            if (!grid) return;
+
+            const servers = getSavedServersList();
+            const activeUrl = getFrontendBackendUrl().toLowerCase();
+            let onlineCount = 0;
+            let totalBots = 0;
+
+            let html = '';
+            servers.forEach(s => {
+                const clean = s.url ? s.url.trim().replace(/\/+$/, '') : '';
+                const hasUrl = Boolean(clean && s.enabled !== false);
+                const h = lastNodeHealthMap[s.id];
+                const isSelected = hasUrl && clean.toLowerCase() === activeUrl;
+
+                if (h && h.isOnline) {
+                    onlineCount++;
+                    totalBots += h.activeCount || 0;
+                }
+
+                let dotCls = 'standby';
+                let rightHtml = '<span style="color: var(--text-muted);">Standby</span>';
+
+                if (hasUrl) {
+                    if (h) {
+                        dotCls = h.isOnline ? 'online' : 'offline';
+                        rightHtml = h.isOnline
+                            ? `<span class="node-cap-pill">${h.activeCount}/${h.maxSessions || 20}</span><span class="node-ping-pill">${h.pingMs}ms</span>`
+                            : `<span style="color: var(--crimson);">Offline</span>`;
+                    } else {
+                        dotCls = 'standby';
+                        rightHtml = `<span style="color: var(--text-muted);">...</span>`;
+                    }
+                }
+
+                html += `
+                    <div class="node-row ${isSelected ? 'active-node' : ''} ${!hasUrl ? 'standby-node' : ''}"
+                         ${hasUrl ? `onclick="onPublicServerChange('${clean}'); populatePublicServerDropdown();"` : ''}>
+                        <div class="node-row-left">
+                            <span class="node-dot ${dotCls}"></span>
+                            <span class="node-name">${s.name}</span>
+                        </div>
+                        <div class="node-row-right">${rightHtml}</div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+            const kpiOnline = document.getElementById('kpiOnlineNodes');
+            const kpiBots = document.getElementById('kpiActiveBots');
+            if (kpiOnline) kpiOnline.innerText = `${onlineCount} / ${servers.length}`;
+            if (kpiBots) kpiBots.innerText = String(totalBots);
+        }
+
+        async function refreshLiveNodeMatrix() {
+            const servers = getSavedServersList();
+            renderLiveNodeMatrixFromCache();
+            if (typeof checkServerHealth !== 'function') return;
+
+            await Promise.all(servers.map(async (s) => {
+                if (s.enabled !== false && s.url && s.url.trim() !== '') {
+                    lastNodeHealthMap[s.id] = await checkServerHealth(s.url);
+                } else {
+                    lastNodeHealthMap[s.id] = null;
+                }
+            }));
+            renderLiveNodeMatrixFromCache();
+        }
+
+        async function loadGlobalConfigFile() {
+            try {
+                if (typeof loadConfigOnBoot === 'function') {
+                    await loadConfigOnBoot();
+                }
+
+                const params = new URLSearchParams(window.location.search);
+                const queryUrl = params.get('server') || params.get('backend');
+                if (queryUrl) {
+                    const clean = queryUrl.replace(/\/+$/, '');
+                    localStorage.setItem('kaif_backend_url', clean);
+                    localStorage.setItem('backend_url', clean);
+                    populatePublicServerDropdown();
+                    refreshLiveNodeMatrix();
+                    return;
+                }
+
+                if (typeof findBestAvailableServer === 'function') {
+                    const optimal = await findBestAvailableServer();
+                    if (optimal && optimal.server && optimal.server.url) {
+                        const cleanOpt = optimal.server.url.replace(/\/+$/, '');
+                        localStorage.setItem('kaif_backend_url', cleanOpt);
+                        localStorage.setItem('backend_url', cleanOpt);
+                    }
+                }
+
+                populatePublicServerDropdown();
+                refreshLiveNodeMatrix();
+            } catch (e) {
+                console.error('Config load error:', e);
+                populatePublicServerDropdown();
+                refreshLiveNodeMatrix();
             }
         }
 
         window.addEventListener('storage', () => {
             populatePublicServerDropdown();
+            refreshLiveNodeMatrix();
         });
 
         async function testServerPing(url) {
@@ -1468,17 +1719,16 @@
 
                 if (res.ok) {
                     const lat = Math.round(performance.now() - t0);
-                    pingEl.innerText = `(${lat}ms • Live)`;
+                    pingEl.innerText = `${lat}ms • Live`;
                     pingEl.style.color = '#10b981';
                 } else {
-                    pingEl.innerText = `(HTTP ${res.status})`;
-                    pingEl.style.color = '#fbbf24';
+                    pingEl.innerText = `HTTP ${res.status}`;
+                    pingEl.style.color = '#f59e0b';
                 }
             } catch (e) {
                 clearTimeout(timeoutId);
-                // Graceful live indicator
-                pingEl.innerText = `(Online)`;
-                pingEl.style.color = '#10b981';
+                pingEl.innerText = 'Checking';
+                pingEl.style.color = '#94a3b8';
             }
         }
 
@@ -1498,7 +1748,7 @@
             const toastMsg = document.getElementById('toastMsg');
             if (!toast || !toastMsg) return;
             toastMsg.innerText = msg;
-            toast.style.borderColor = isSuccess ? '#ff2d75' : '#ef4444';
+            toast.style.borderColor = isSuccess ? '#f43f5e' : '#ef4444';
             toast.style.display = 'flex';
             setTimeout(() => { toast.style.display = 'none'; }, 4000);
         }
@@ -1521,7 +1771,7 @@
                 const data = await res.json();
                 const text = document.getElementById('heroCapacity');
                 if (text && data.activeCount !== undefined) {
-                    text.innerText = `CRIMSON CLUSTER: ${data.activeCount} / ${data.maxSessions || 20} Active`;
+                    text.innerText = `ACTIVE NODE: ${data.activeCount} / ${data.maxSessions || 20} SESSIONS`;
                 }
             } catch (e) {}
         }
@@ -1529,12 +1779,12 @@
         async function createSessionWithAutoFailover(cleanPhone, sessionId) {
             const servers = getSavedServersList().filter(s => s.enabled !== false && s.url);
             const current = getFrontendBackendUrl();
-            
+
             const serverQueue = [];
             if (current) serverQueue.push(current);
             servers.forEach(s => {
-                const u = s.url.replace(/\/+$/, '');
-                if (!serverQueue.includes(u)) serverQueue.push(u);
+                const u = s.url.trim().replace(/\/+$/, '');
+                if (u && !serverQueue.includes(u)) serverQueue.push(u);
             });
 
             let lastError = null;
@@ -1545,10 +1795,10 @@
                     const res = await fetch(`${targetServer}/api/pair`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ 
-                            phone: cleanPhone, 
+                        body: JSON.stringify({
+                            phone: cleanPhone,
                             phoneNumber: cleanPhone,
-                            sessionId 
+                            sessionId
                         })
                     });
 
@@ -1560,8 +1810,9 @@
                             localStorage.setItem('kaif_backend_url', targetServer);
                             localStorage.setItem('backend_url', targetServer);
                             populatePublicServerDropdown();
-                            const serverObj = servers.find(s => s.url.toLowerCase() === targetServer.toLowerCase());
-                            showToast(`⚡ Auto-routed to ${serverObj ? serverObj.name : 'Backup Node'}`, true);
+                            renderLiveNodeMatrixFromCache();
+                            const serverObj = servers.find(s => s.url.trim().replace(/\/+$/, '').toLowerCase() === targetServer.toLowerCase());
+                            showToast(`Auto-routed to ${serverObj ? serverObj.name : 'Backup Node'}`, true);
                         }
                         return { data, serverUrl: targetServer };
                     }
@@ -1594,21 +1845,21 @@
 
             const btn = document.getElementById('getPairingCodeBtn');
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Finding Node & Pairing...';
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Selecting Optimal Node...';
 
             try {
                 const result = await createSessionWithAutoFailover(cleanPhone, currentSessionId);
                 const data = result.data;
-                
+
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Get Crimson Pairing Code';
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Generate VIP Pairing Code';
 
                 if (data.success && (data.pairingCode || data.code)) {
                     const code = data.pairingCode || data.code;
                     const displayCode = code.includes('-') ? code : (code.slice(0, 4) + '-' + code.slice(4));
                     document.getElementById('pairingCodeVal').innerText = displayCode;
                     document.getElementById('codeDisplayArea').style.display = 'block';
-                    showToast('✅ Pairing code generated successfully!', true);
+                    showToast('Pairing code generated successfully!', true);
 
                     startStatusPolling();
                 } else {
@@ -1616,8 +1867,8 @@
                 }
             } catch (e) {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Get Crimson Pairing Code';
-                showToast(`❌ ${e.message}`, false);
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Generate VIP Pairing Code';
+                showToast(e.message, false);
             }
         }
 
@@ -1628,7 +1879,7 @@
             }
 
             const qrBox = document.getElementById('qrBoxContainer');
-            qrBox.innerHTML = '<div class="qr-laser-line"></div><i class="fa-solid fa-spinner fa-spin fa-3x" style="color: var(--neon-pink);"></i>';
+            qrBox.innerHTML = '<div class="qr-laser-line"></div><i class="fa-solid fa-spinner fa-spin fa-2x" style="color: var(--crimson);"></i>';
 
             try {
                 await apiFetch('/api/generate-qr', {
@@ -1660,9 +1911,9 @@
                     document.getElementById('pairingFormArea').style.display = 'none';
                     document.getElementById('connectedScreen').style.display = 'block';
                     document.getElementById('connectedPhoneText').innerText = `WhatsApp account connected successfully on session: ${currentSessionId}`;
-                    showToast('🎉 Bot Connected & Online!', true);
+                    showToast('Bot Connected & Online!', true);
                 } else if (data.qr && activeTab === 'qr') {
-                    document.getElementById('qrBoxContainer').innerHTML = `<div class="qr-laser-line"></div><img src="${data.qr}" alt="QR" style="width:100%; height:100%; object-fit:contain; border-radius:14px;" />`;
+                    document.getElementById('qrBoxContainer').innerHTML = `<div class="qr-laser-line"></div><img src="${data.qr}" alt="QR" style="width:100%; height:100%; object-fit:contain; border-radius:12px; background: white; padding: 6px;" />`;
                 }
             } catch (e) {}
         }
@@ -1670,7 +1921,7 @@
         function copyCode() {
             const val = document.getElementById('pairingCodeVal').innerText;
             navigator.clipboard.writeText(val.replace(/\s+/g, '')).then(() => {
-                showToast('✅ Pairing Code Copied: ' + val, true);
+                showToast('Pairing Code Copied: ' + val, true);
             });
         }
 
@@ -1698,11 +1949,11 @@
             });
         }
 
-        // Initialize UI
         populatePublicServerDropdown();
         loadGlobalConfigFile();
         fetchGlobalCapacity();
         setInterval(fetchGlobalCapacity, 6000);
+        setInterval(refreshLiveNodeMatrix, 20000);
 
         if (currentSessionId) {
             startStatusPolling();
