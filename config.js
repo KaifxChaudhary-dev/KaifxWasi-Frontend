@@ -12,25 +12,25 @@ window.CLUSTER_CONFIG = {
         {
             id: 1,
             name: "Backend Server 01 (Primary)",
-            url: "https://backend-1-ccb5dd48ab73.herokuapp.com",
+            url: "https://mini-v2-222ce7ecca88.herokuapp.com",
             enabled: true
         },
         {
             id: 2,
             name: "Backend Server 02",
-            url: "https://backend-2-dc6996310e09.herokuapp.com",
+            url: "https://mini01-d1a7db161f18.herokuapp.com",
             enabled: true
         },
         {
             id: 3,
             name: "Backend Server 03",
-            url: "https://backend-3-f68113bd5b94.herokuapp.com",
+            url: "",
             enabled: true
         },
         {
             id: 4,
             name: "Backend Server 04",
-            url: "https://backend-04-346e60235d0b.herokuapp.com",
+            url: "",
             enabled: true
         },
         {
