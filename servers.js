@@ -275,9 +275,9 @@ async function findBestAvailableServer() {
         if (online.length > 0) {
             online.sort((a, b) => a.health.activeCount - b.health.activeCount);
             console.warn(`⚠️ [LOAD-BALANCER] All servers full, returning least loaded: ${online[0].server.name}`);
-            return online[0];
+            return { ...online[0], allChecks: checks };
         }
-        return checks[0];
+        return { ...checks[0], allChecks: checks };
     }
 
     // Sort by most free slots first, then lowest latency
@@ -289,7 +289,7 @@ async function findBestAvailableServer() {
     });
 
     console.log(`✅ [LOAD-BALANCER] Selected optimal server: ${available[0].server.name} (${available[0].health.activeCount}/${available[0].health.maxSessions} bots, ${available[0].health.pingMs}ms)`);
-    return available[0];
+    return { ...available[0], allChecks: checks };
 }
 
 // Auto-run on load

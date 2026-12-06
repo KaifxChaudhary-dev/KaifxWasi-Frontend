@@ -51,7 +51,16 @@
             margin: 0;
             padding: 0;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            scroll-behavior: smooth;
+        }
+
+        @media (min-width: 901px) {
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+
+        button, .btn, .pair-tab-btn, .node-row, .term-chip-btn, .filter-chip, input, select {
+            touch-action: manipulation;
         }
 
         body {
@@ -354,6 +363,7 @@
             box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.7);
             position: relative;
             overflow: hidden;
+            contain: layout style;
         }
 
         .pairing-card {
@@ -666,6 +676,9 @@
             height: 3px;
             background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, transparent);
             box-shadow: 0 0 14px #38bdf8;
+        }
+
+        #qrPanel.active .qr-laser-line {
             animation: laserScan 2.2s infinite ease-in-out;
         }
 
@@ -1247,6 +1260,62 @@
                 font-size: 12px;
             }
         }
+
+        /* Mobile & Low-Power GPU Optimizations (Eliminates Scroll/Render Lag) */
+        @media (max-width: 900px) {
+            #particleCanvas,
+            .cyber-grid {
+                display: none !important;
+            }
+            .glow-mesh {
+                opacity: 0.65;
+            }
+            .navbar {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background: rgba(5, 8, 20, 0.96);
+            }
+            .glass-panel {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background: rgba(11, 16, 32, 0.96);
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            }
+            .toast {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background: rgba(11, 16, 32, 0.98);
+            }
+            .stat-card,
+            .cmd-card {
+                contain: layout style;
+            }
+            .live-badge .dot,
+            .node-dot.online {
+                animation: none !important;
+            }
+        }
+
+        @media (hover: none) {
+            .btn:hover,
+            .btn-primary:hover,
+            .stat-card:hover,
+            .cmd-card:hover,
+            .node-row:hover {
+                transform: none !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #particleCanvas {
+                display: none !important;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1551,18 +1620,27 @@
         </div>
     </footer>
 
-    <!-- Subtle Ambient Particle Script -->
+    <!-- Subtle Ambient Particle Script (Desktop Only for Zero Mobile Lag) -->
     <script>
         const canvas = document.getElementById('particleCanvas');
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas ? canvas.getContext('2d') : null;
         let particles = [];
+        let particleRafId = null;
+
+        function shouldRunParticles() {
+            return Boolean(
+                canvas &&
+                ctx &&
+                window.innerWidth > 900 &&
+                !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            );
+        }
 
         function resizeCanvas() {
+            if (!canvas) return;
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
 
         class Particle {
             constructor() {
@@ -1589,17 +1667,61 @@
 
         function initParticles() {
             particles = [];
-            const count = Math.min(window.innerWidth / 24, 45);
+            if (!shouldRunParticles()) return;
+            const count = Math.min(Math.floor(window.innerWidth / 28), 38);
             for (let i = 0; i < count; i++) particles.push(new Particle());
         }
-        initParticles();
+
+        function stopParticles() {
+            if (particleRafId !== null) {
+                cancelAnimationFrame(particleRafId);
+                particleRafId = null;
+            }
+        }
 
         function animateParticles() {
+            if (!shouldRunParticles() || document.hidden) {
+                stopParticles();
+                return;
+            }
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animateParticles);
+            particleRafId = requestAnimationFrame(animateParticles);
         }
-        animateParticles();
+
+        function startParticlesIfEligible() {
+            stopParticles();
+            if (shouldRunParticles() && !document.hidden) {
+                resizeCanvas();
+                if (particles.length === 0) initParticles();
+                animateParticles();
+            } else if (ctx && canvas) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles = [];
+            }
+        }
+
+        let resizeDebounceTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeDebounceTimer);
+            resizeDebounceTimer = setTimeout(() => {
+                if (shouldRunParticles()) {
+                    resizeCanvas();
+                    initParticles();
+                    if (!particleRafId && !document.hidden) animateParticles();
+                } else {
+                    stopParticles();
+                    particles = [];
+                }
+            }, 220);
+        }, { passive: true });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopParticles();
+            else startParticlesIfEligible();
+        });
+
+        startParticlesIfEligible();
 
         function runSimCommand(cmd) {
             const out = document.getElementById('termOutput');
@@ -1743,35 +1865,43 @@
             if (kpiBots) kpiBots.innerText = String(totalBots);
         }
 
-        async function refreshLiveNodeMatrix() {
-            const servers = getSavedServersList();
-            renderLiveNodeMatrixFromCache();
-            if (typeof checkServerHealth !== 'function') return;
+        let isMatrixRefreshing = false;
 
-            await Promise.all(servers.map(async (s) => {
-                if (s.enabled !== false && s.url && s.url.trim() !== '') {
-                    lastNodeHealthMap[s.id] = await checkServerHealth(s.url);
-                } else {
-                    lastNodeHealthMap[s.id] = null;
-                }
-            }));
-            renderLiveNodeMatrixFromCache();
+        async function refreshLiveNodeMatrix() {
+            if (isMatrixRefreshing) return;
+            isMatrixRefreshing = true;
+            try {
+                const servers = getSavedServersList();
+                renderLiveNodeMatrixFromCache();
+                if (typeof checkServerHealth !== 'function') return;
+
+                await Promise.all(servers.map(async (s) => {
+                    if (s.enabled !== false && s.url && s.url.trim() !== '') {
+                        lastNodeHealthMap[s.id] = await checkServerHealth(s.url);
+                    } else {
+                        lastNodeHealthMap[s.id] = null;
+                    }
+                }));
+                renderLiveNodeMatrixFromCache();
+            } finally {
+                isMatrixRefreshing = false;
+            }
         }
 
         async function loadGlobalConfigFile() {
             try {
-                if (typeof loadConfigOnBoot === 'function') {
-                    await loadConfigOnBoot();
-                }
-
                 const params = new URLSearchParams(window.location.search);
                 const queryUrl = params.get('server') || params.get('backend');
                 if (queryUrl) {
+                    if (typeof loadConfigOnBoot === 'function') {
+                        await loadConfigOnBoot();
+                    }
                     const clean = queryUrl.replace(/\/+$/, '');
                     localStorage.setItem('kaif_backend_url', clean);
                     localStorage.setItem('backend_url', clean);
                     populatePublicServerDropdown();
                     refreshLiveNodeMatrix();
+                    fetchGlobalCapacity();
                     return;
                 }
 
@@ -1782,10 +1912,35 @@
                         localStorage.setItem('kaif_backend_url', cleanOpt);
                         localStorage.setItem('backend_url', cleanOpt);
                     }
+                    if (optimal && Array.isArray(optimal.allChecks) && optimal.allChecks.length > 0) {
+                        optimal.allChecks.forEach(c => {
+                            if (c && c.server && c.health) {
+                                lastNodeHealthMap[c.server.id] = c.health;
+                            }
+                        });
+                    }
+                    if (optimal && optimal.health) {
+                        const capEl = document.getElementById('heroCapacity');
+                        if (capEl && typeof optimal.health.activeCount === 'number') {
+                            capEl.innerText = `ACTIVE NODE: ${optimal.health.activeCount} / ${optimal.health.maxSessions || 20} SESSIONS`;
+                        }
+                        const pingEl = document.getElementById('activeServerPing');
+                        if (pingEl && optimal.health.isOnline && optimal.health.pingMs > 0) {
+                            pingEl.innerText = `${optimal.health.pingMs}ms • Live`;
+                            pingEl.style.color = '#10b981';
+                        }
+                    }
+                    populatePublicServerDropdown();
+                    renderLiveNodeMatrixFromCache();
+                    return;
                 }
 
+                if (typeof loadConfigOnBoot === 'function') {
+                    await loadConfigOnBoot();
+                }
                 populatePublicServerDropdown();
                 refreshLiveNodeMatrix();
+                fetchGlobalCapacity();
             } catch (e) {
                 console.error('Config load error:', e);
                 populatePublicServerDropdown();
@@ -2045,9 +2200,12 @@
 
         populatePublicServerDropdown();
         loadGlobalConfigFile();
-        fetchGlobalCapacity();
-        setInterval(fetchGlobalCapacity, 6000);
-        setInterval(refreshLiveNodeMatrix, 20000);
+        setInterval(() => {
+            if (!document.hidden) fetchGlobalCapacity();
+        }, 15000);
+        setInterval(() => {
+            if (!document.hidden) refreshLiveNodeMatrix();
+        }, 45000);
 
         if (currentSessionId) {
             startStatusPolling();
